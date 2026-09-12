@@ -24,13 +24,13 @@ public class DAEffects {
 
     public static final RegistryEntry<StatusEffect> LOW_GRAVITY_1 = register("low_gravity_1", new LowGravityEffect()
             .addAttributeModifier(EntityAttributes.GRAVITY, Identifier.ofVanilla("effect.gravity"), -0.875, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE)
-            .addAttributeModifier(EntityAttributes.SAFE_FALL_DISTANCE, Identifier.ofVanilla("effect.fall_damage_multiplier"), 0.875,
+            .addAttributeModifier(EntityAttributes.SAFE_FALL_DISTANCE, Identifier.ofVanilla("effect.fall_damage_multiplier"), 1000.0,
                     EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE)
     );
 
     public static final RegistryEntry<StatusEffect> LOW_GRAVITY_2 = register("low_gravity_2", new LowGravityEffect()
             .addAttributeModifier(EntityAttributes.GRAVITY, Identifier.ofVanilla("effect.gravity"), -0.95, EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE)
-            .addAttributeModifier(EntityAttributes.SAFE_FALL_DISTANCE, Identifier.ofVanilla("effect.fall_damage_multiplier"), 0.95,
+            .addAttributeModifier(EntityAttributes.SAFE_FALL_DISTANCE, Identifier.ofVanilla("effect.fall_damage_multiplier"), 1000.0,
                     EntityAttributeModifier.Operation.ADD_MULTIPLIED_BASE)
     );
 

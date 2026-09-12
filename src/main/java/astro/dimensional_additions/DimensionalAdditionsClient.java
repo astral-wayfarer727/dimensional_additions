@@ -2,7 +2,12 @@ package astro.dimensional_additions;
 
 import astro.dimensional_additions.blocks.ModBlocks;
 import astro.dimensional_additions.blocks.ModFluids;
+import astro.dimensional_additions.particles.DAParticles;
+import astro.dimensional_additions.particles.EndurticaRoseParticle;
+import astro.dimensional_additions.particles.FrostCloudParticle;
+import astro.dimensional_additions.particles.PurgentaLeavesParticle;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
 import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
@@ -45,5 +50,9 @@ public class DimensionalAdditionsClient implements ClientModInitializer {
                 ));
         BlockRenderLayerMap.putFluids(BlockRenderLayer.TRANSLUCENT,
                 ModFluids.NITROGEN_STILL, ModFluids.NITROGEN_FLOWING);
+
+        ParticleFactoryRegistry.getInstance().register(DAParticles.FROST_CLOUD, FrostCloudParticle.Factory::new);
+        ParticleFactoryRegistry.getInstance().register(DAParticles.ENDURTICA_ROSE, EndurticaRoseParticle.Factory::new);
+        ParticleFactoryRegistry.getInstance().register(DAParticles.PURGENTA_LEAVES, PurgentaLeavesParticle.Factory::new);
     }
 }
