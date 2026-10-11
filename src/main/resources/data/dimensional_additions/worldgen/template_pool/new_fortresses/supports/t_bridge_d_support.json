@@ -1,0 +1,14 @@
+{
+  "fallback": "dimensional_additions:new_fortresses/supports/t_bridge_d_support",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/supports/t_bridge_d_support",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
+}

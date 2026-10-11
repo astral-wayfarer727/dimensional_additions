@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:nether/root",
+  "criteria": {
+    "tame_basaltrich": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "dimensional_additions:basaltrich"
+        }
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.nether.ride_strider.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:warped_fungus"
+    },
+    "title": {
+      "translate": "advancements.nether.ride_strider.title"
+    }
+  },
+  "requirements": [
+    [
+      "tame_basaltrich"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "dimensional_additions:crimson_fungus_checked",
+    "features": [
+      {
+        "chance": 0.25,
+        "feature": "dimensional_additions:small_crimson_fungus_checked"
+      },
+      {
+        "chance": 0.1,
+        "feature": "dimensional_additions:large_crimson_fungus_checked"
+      }
+    ]
+  }
+}

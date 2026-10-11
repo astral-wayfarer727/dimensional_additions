@@ -6,6 +6,10 @@
       {
         "chance": 0.25,
         "feature": "dimensional_additions:purgenta_rare_checked"
+      },
+      {
+        "chance": 0.25,
+        "feature": "dimensional_additions:small_purgenta_checked"
       }
     ]
   }

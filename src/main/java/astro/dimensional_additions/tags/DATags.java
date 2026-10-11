@@ -13,6 +13,7 @@ public class DATags {
         public static final TagKey<Block> TURF = createTag("turf");
         public static final TagKey<Block> VALID_DRIFT_BERRY_BLOCKS = createTag("valid_drift_berry_blocks");
         public static final TagKey<Block> VALID_FLOWER_BLOCKS = createTag("valid_flower_blocks");
+        public static final TagKey<Block> GRIM_FIRE_BASE_BLOCKS = createTag("grim_fire_base_blocks");
 
         private static TagKey<Block> createTag(String name) {
             return TagKey.of(RegistryKeys.BLOCK, Identifier.of(DimensionalAdditions.MOD_ID, name));
@@ -20,7 +21,7 @@ public class DATags {
     }
 
     public static class Items {
-        //public static final TagKey<Item> ENDANIUM_TOOL_MATERIALS = createTag("endanium_tool_materials");
+        public static final TagKey<Item> BASALTRICH_FOOD = createTag("basaltrich_food");
 
         private static TagKey<Item> createTag(String name) {
             return TagKey.of(RegistryKeys.ITEM, Identifier.of(DimensionalAdditions.MOD_ID, name));

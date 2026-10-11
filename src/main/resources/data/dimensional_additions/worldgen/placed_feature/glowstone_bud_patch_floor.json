@@ -1,0 +1,27 @@
+{
+  "feature": "dimensional_additions:glowstone_bud_patch_floor",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 3
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "max_inclusive": {
+          "below_top": 4
+        },
+        "min_inclusive": {
+          "above_bottom": 184
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

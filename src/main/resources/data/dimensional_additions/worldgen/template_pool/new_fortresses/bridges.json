@@ -1,0 +1,113 @@
+{
+  "fallback": "dimensional_additions:new_fortresses/bridges_fallback",
+  "elements": [
+    {
+      "weight": 6,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/bridge_a",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/bridge_b",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/plus_bridge_a",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/plus_bridge_b",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/plus_bridge_c",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/plus_bridge_d",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/t_bridge_a",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/t_bridge_b",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/t_bridge_c",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/t_bridge_d",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/bridge_up",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/small_bridge_up",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
+}

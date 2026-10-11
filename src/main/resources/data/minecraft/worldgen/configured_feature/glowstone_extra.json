@@ -1,0 +1,134 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "tries": 16,
+    "xz_spread": 4,
+    "y_spread": 4,
+    "feature": {
+      "feature": {
+        "type": "minecraft:random_patch",
+        "config": {
+          "tries": 12,
+          "xz_spread": 2,
+          "y_spread": 4,
+          "feature": {
+            "feature": {
+              "config": {
+                "direction": "down",
+                "allowed_placement": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "minecraft:air"
+                },
+                "prioritize_tip": false,
+                "layers": [
+                  {
+                    "height": {
+                      "type": "minecraft:weighted_list",
+                      "distribution": [
+                        {
+                          "weight": 2,
+                          "data": 1
+                        },
+                        {
+                          "weight": 4,
+                          "data": 2
+                        },
+                        {
+                          "weight": 3,
+                          "data": 3
+                        },
+                        {
+                          "weight": 2,
+                          "data": 4
+                        },
+                        {
+                          "weight": 1,
+                          "data": 5
+                        }
+                      ]
+                    },
+                    "provider": {
+                      "type": "minecraft:weighted_state_provider",
+                      "entries": [
+                        {
+                          "weight": 2,
+                          "data": {
+                            "Name": "minecraft:glowstone"
+                          }
+                        },
+                        {
+                          "weight": 7,
+                          "data": {
+                            "Name": "dimensional_additions:glimmerstone"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "type": "minecraft:block_column"
+            },
+            "placement": [
+              {
+                "type": "minecraft:environment_scan",
+                "direction_of_search": "up",
+                "max_steps": 16,
+                "target_condition": {
+                  "type": "minecraft:matching_blocks",
+                  "offset": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "blocks": [
+                    "dimensional_additions:grimslag",
+                    "minecraft:netherrack",
+                    "minecraft:basalt",
+                    "minecraft:smooth_basalt",
+                    "minecraft:soul_soil",
+                    "minecraft:soul_sand",
+                    "minecraft:glowstone",
+                    "dimensional_additions:glimmerstone"
+                  ]
+                },
+                "allowed_search_condition": {
+                  "type": "minecraft:matching_blocks",
+                  "blocks": "#minecraft:air"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:environment_scan",
+          "direction_of_search": "up",
+          "max_steps": 16,
+          "target_condition": {
+            "type": "minecraft:matching_blocks",
+            "offset": [
+              0,
+              1,
+              0
+            ],
+            "blocks": [
+              "dimensional_additions:grimslag",
+              "minecraft:netherrack",
+              "minecraft:basalt",
+              "minecraft:soul_soil",
+              "minecraft:soul_sand",
+              "minecraft:glowstone",
+              "dimensional_additions:glimmerstone"
+            ]
+          },
+          "allowed_search_condition": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "#minecraft:air"
+          }
+        }
+      ]
+    }
+  }
+}

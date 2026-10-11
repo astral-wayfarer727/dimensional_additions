@@ -1,0 +1,74 @@
+{
+  "type": "minecraft:tree",
+  "config": {
+    "decorators": [],
+    "dirt_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:netherrack"
+      }
+    },
+    "sapling_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:crimson_fungus",
+        "Properties": {
+          "stage": "0"
+        }
+      }
+    },
+    "foliage_placer": {
+      "type": "dimensional_additions:crimson_foliage_placer",
+      "offset": 0,
+      "radius": 1
+    },
+    "foliage_provider": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "dimensional_additions:crimson_cap",
+            "Properties": {
+              "distance": "14",
+              "persistent": "false"
+            }
+          },
+          "weight": 30
+        },
+        {
+          "data": {
+            "Name": "dimensional_additions:crimson_budding_shroomlight",
+            "Properties": {
+              "distance": "14",
+              "persistent": "false"
+            }
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "force_dirt": false,
+    "ignore_vines": true,
+    "minimum_size": {
+      "type": "minecraft:two_layers_feature_size",
+      "limit": 3,
+      "lower_size": 3,
+      "upper_size": 3
+    },
+    "trunk_placer": {
+      "type": "dimensional_additions:crimson_fungus_trunk_placer",
+      "base_height": 18,
+      "height_rand_a": 2,
+      "height_rand_b": 2
+    },
+    "trunk_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:crimson_stem",
+        "Properties": {
+          "axis": "y"
+        }
+      }
+    }
+  }
+}

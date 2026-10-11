@@ -1,0 +1,18 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:the_nether",
+  "targets": [
+    "minecraft:nether_wastes",
+    "minecraft:soul_sand_valley",
+    "minecraft:crimson_forest",
+    "minecraft:warped_forest",
+    "minecraft:basalt_deltas"
+  ],
+  "replacement": "dimensional_additions:glowstone_caves",
+  "parameters": {
+    "minecraft:y": {
+      "min_inclusive": 172,
+      "max_inclusive": 256
+    }
+  }
+}

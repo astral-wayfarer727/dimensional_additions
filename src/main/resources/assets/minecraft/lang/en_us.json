@@ -1,7 +1,15 @@
 {
+  "block.minecraft.nether_sprouts": "Warped Sprouts",
+
   "block.minecraft.end_stone": "Cobbled End Stone",
   "block.minecraft.purpur_block": "Purpur Bricks",
   "block.minecraft.purpur_stairs": "Purpur Brick Stairs",
   "block.minecraft.purpur_slab": "Purpur Brick Slab",
-  "item.minecraft.popped_chorus_fruit": "Purpur Pebble"
+  "item.minecraft.popped_chorus_fruit": "Purpur Pebble",
+
+
+  "advancements.nether.ride_strider_in_overworld_lava.description": "Take a Basaltrich for a loooong ride on a lava lake in the Overworld",
+  "advancements.nether.ride_strider_in_overworld_lava.title": "Feels Like Home",
+  "advancements.nether.ride_strider.description": "Tame and Ride a Basaltrich",
+  "advancements.nether.ride_strider.title": "This Boat Has Legs"
 }

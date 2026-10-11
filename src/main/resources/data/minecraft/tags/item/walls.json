@@ -1,5 +1,7 @@
 {
+  "replace": false,
   "values": [
+    "dimensional_additions:blue_nether_brick_wall",
     "dimensional_additions:cobbled_end_stone_wall",
     "dimensional_additions:smooth_end_stone_wall",
     "dimensional_additions:cerulean_shale_wall",
@@ -12,6 +14,10 @@
     "dimensional_additions:polished_navy_shale_wall",
     "dimensional_additions:onyx_brick_wall",
     "dimensional_additions:smooth_purpur_wall",
-    "dimensional_additions:purpur_brick_wall"
+    "dimensional_additions:purpur_brick_wall",
+    "dimensional_additions:grimslag_wall",
+    "dimensional_additions:grimslag_brick_wall",
+    "dimensional_additions:smooth_grimslag_wall",
+    "dimensional_additions:smooth_blackstone_wall"
   ]
 }

@@ -31,6 +31,48 @@ public class DALootTableProvider extends FabricBlockLootTableProvider {RegistryW
 
     @Override
     public void generate() {
+        //Red Nether Brick Extras
+        addDrop(ModBlocks.RED_NETHER_BRICK_FENCE);
+        addDrop(ModBlocks.RED_CHISELED_NETHER_BRICKS);
+        addDrop(ModBlocks.RED_CRACKED_NETHER_BRICKS);
+
+        //Blue Nether Bricks
+        addDrop(ModBlocks.BLUE_NETHER_BRICKS);
+        addDrop(ModBlocks.BLUE_NETHER_BRICK_STAIRS);
+        addDrop(ModBlocks.BLUE_NETHER_BRICK_WALL);
+        addDrop(ModBlocks.BLUE_NETHER_BRICK_FENCE);
+        addDrop(ModBlocks.BLUE_CHISELED_NETHER_BRICKS);
+        addDrop(ModBlocks.BLUE_CRACKED_NETHER_BRICKS);
+        addDrop(ModBlocks.BLUE_NETHER_BRICK_SLAB, slabDrops(ModBlocks.BLUE_NETHER_BRICK_SLAB));
+
+        //Grimslag
+        addDrop(ModBlocks.GRIMSLAG_STAIRS);
+        addDrop(ModBlocks.GRIMSLAG_SLAB, slabDrops(ModBlocks.GRIMSLAG_SLAB));
+        addDrop(ModBlocks.GRIMSLAG_WALL);
+        addDrop(ModBlocks.GRIMSLAG_BRICKS);
+        addDrop(ModBlocks.GRIMSLAG_BRICK_STAIRS);
+        addDrop(ModBlocks.GRIMSLAG_BRICK_SLAB, slabDrops(ModBlocks.GRIMSLAG_BRICK_SLAB));
+        addDrop(ModBlocks.GRIMSLAG_BRICK_WALL);
+        addDrop(ModBlocks.SMOOTH_GRIMSLAG);
+        addDrop(ModBlocks.SMOOTH_GRIMSLAG_STAIRS);
+        addDrop(ModBlocks.SMOOTH_GRIMSLAG_SLAB, slabDrops(ModBlocks.SMOOTH_GRIMSLAG_SLAB));
+        addDrop(ModBlocks.SMOOTH_GRIMSLAG_WALL);
+        addDrop(ModBlocks.GRIM_SCONCE);
+        addDrop(ModBlocks.WALL_GRIM_SCONCE, ModBlocks.GRIM_SCONCE);
+
+        addDrop(ModBlocks.GLIMMER_REDSTONE_LAMP);
+
+        addDrop(ModBlocks.GLOWSTONE_CLUSTER, block -> this.dropsWithSilkTouch(block, this.addSurvivesExplosionCondition(block, ItemEntry.builder(Items.GLOWSTONE_DUST))));
+        addDropWithSilkTouch(ModBlocks.LARGE_GLOWSTONE_BUD);
+        addDropWithSilkTouch(ModBlocks.MEDIUM_GLOWSTONE_BUD);
+        addDropWithSilkTouch(ModBlocks.SMALL_GLOWSTONE_BUD);
+
+        //Smooth Blackstone
+        addDrop(ModBlocks.SMOOTH_BLACKSTONE, block -> this.dropsWithSilkTouch(block, this.addSurvivesExplosionCondition(block, ItemEntry.builder(Blocks.BLACKSTONE))));
+        addDrop(ModBlocks.SMOOTH_BLACKSTONE_STAIRS);
+        addDrop(ModBlocks.SMOOTH_BLACKSTONE_WALL);
+        addDrop(ModBlocks.SMOOTH_BLACKSTONE_SLAB, slabDrops(ModBlocks.SMOOTH_BLACKSTONE_SLAB));
+
         //Purgenta Woodset
         addDrop(ModBlocks.PURGENTA_LOG);
         addDrop(ModBlocks.STRIPPED_PURGENTA_LOG);
@@ -155,6 +197,7 @@ public class DALootTableProvider extends FabricBlockLootTableProvider {RegistryW
         addDrop(ModBlocks.CALCITE_PILLAR);
         addDrop(ModBlocks.POLISHED_CALCITE_PILLAR);
 
+        addDrop(ModBlocks.GLOWING_OBSIDIAN);
         addDropWithSilkTouch(ModBlocks.VOLATILE_OBSIDIAN);
     }
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "dimensional_additions:block/warped_wart_stage0"
+  }
+}

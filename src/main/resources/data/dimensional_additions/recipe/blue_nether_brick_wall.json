@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "dimensional_additions:blue_nether_bricks"
+  },
+  "result": {
+    "id": "dimensional_additions:blue_nether_brick_wall",
+    "count": 6
+  }
+}

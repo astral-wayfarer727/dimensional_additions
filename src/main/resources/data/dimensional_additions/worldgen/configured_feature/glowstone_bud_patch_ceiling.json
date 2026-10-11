@@ -1,0 +1,77 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "tries": 32,
+    "xz_spread": 6,
+    "y_spread": 4,
+    "feature": {
+      "feature": {
+        "config": {
+          "to_place": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "weight": 5,
+                "data": {
+                  "Name": "dimensional_additions:small_glowstone_bud",
+                  "Properties": {
+                    "facing": "down"
+                  }
+                }
+              },
+              {
+                "weight": 10,
+                "data": {
+                  "Name": "dimensional_additions:medium_glowstone_bud",
+                  "Properties": {
+                    "facing": "down"
+                  }
+                }
+              },
+              {
+                "weight": 3,
+                "data": {
+                  "Name": "dimensional_additions:large_glowstone_bud",
+                  "Properties": {
+                    "facing": "down"
+                  }
+                }
+              },
+              {
+                "weight": 1,
+                "data": {
+                  "Name": "dimensional_additions:glowstone_cluster",
+                  "Properties": {
+                    "facing": "down"
+                  }
+                }
+              }
+            ]
+          },
+          "schedule_tick": false
+        },
+        "type": "minecraft:simple_block"
+      },
+      "placement": [
+        {
+          "type": "minecraft:environment_scan",
+          "direction_of_search": "up",
+          "max_steps": 16,
+          "target_condition": {
+            "type": "minecraft:has_sturdy_face",
+            "offset": [
+              0,
+              1,
+              0
+            ],
+            "direction": "down"
+          },
+          "allowed_search_condition": {
+            "type": "minecraft:matching_block_tag",
+            "tag": "minecraft:air"
+          }
+        }
+      ]
+    }
+  }
+}

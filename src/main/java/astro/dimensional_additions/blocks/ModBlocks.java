@@ -15,6 +15,7 @@ import net.minecraft.particle.TintedParticleEffect;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.sound.BlockSoundGroup;
+import net.minecraft.state.property.Properties;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.intprovider.ConstantIntProvider;
 import net.minecraft.util.math.intprovider.UniformIntProvider;
@@ -32,6 +33,139 @@ public class ModBlocks {
         Items.register(block);
         return block;
     }
+    //Nether Foliage
+    public static Block CRIMSON_CAP = register("crimson_cap",
+            settings -> new UntintedParticleLeavesBlock(0.01f, ParticleTypes.CRIMSON_SPORE, settings),
+            AbstractBlock.Settings.create().ticksRandomly().mapColor(MapColor.RED).strength(0.5F).sounds(BlockSoundGroup.WART_BLOCK));
+    public static Block WARPED_CAP = register("warped_cap",
+            settings -> new UntintedParticleLeavesBlock(0.01f, ParticleTypes.WARPED_SPORE, settings),
+            AbstractBlock.Settings.create().ticksRandomly().mapColor(MapColor.BRIGHT_TEAL).strength(0.5F).sounds(BlockSoundGroup.WART_BLOCK));
+    public static Block CRIMSON_BUDDING_SHROOMLIGHT = register("crimson_budding_shroomlight",
+            settings -> new UntintedParticleLeavesBlock(0.0f, ParticleTypes.CRIMSON_SPORE, settings),
+            AbstractBlock.Settings.create().ticksRandomly().mapColor(MapColor.RED).strength(1.0F).luminance(state -> 12).sounds(BlockSoundGroup.SHROOMLIGHT));
+    public static Block WARPED_BUDDING_SHROOMLIGHT = register("warped_budding_shroomlight",
+            settings -> new UntintedParticleLeavesBlock(0.0f, ParticleTypes.WARPED_SPORE, settings),
+            AbstractBlock.Settings.create().ticksRandomly().mapColor(MapColor.BRIGHT_TEAL).strength(1.0F).luminance(state -> 12).sounds(BlockSoundGroup.SHROOMLIGHT));
+
+    //Red Nether Brick Extras
+    public static FenceBlock RED_NETHER_BRICK_FENCE = (FenceBlock) register("red_nether_brick_fence",
+            FenceBlock::new, Block.Settings.copy(RED_NETHER_BRICKS));
+    public static Block RED_CRACKED_NETHER_BRICKS = register("red_cracked_nether_bricks",
+            Block::new, AbstractBlock.Settings.copy(RED_NETHER_BRICKS));
+    public static Block RED_CHISELED_NETHER_BRICKS = register("red_chiseled_nether_bricks",
+            Block::new, AbstractBlock.Settings.copy(RED_NETHER_BRICKS));
+
+    //Blue Nether Brick + Wart
+    public static Block WARPED_WART_CROP = register("warped_wart_crop",
+            WarpedWartBlock::new, AbstractBlock.Settings.create().mapColor(MapColor.BLUE).noCollision().ticksRandomly().sounds(BlockSoundGroup.NETHER_WART).pistonBehavior(PistonBehavior.DESTROY));
+    public static Block BLUE_NETHER_BRICKS = register("blue_nether_bricks",
+            Block::new, AbstractBlock.Settings.copy(RED_NETHER_BRICKS).mapColor(MapColor.BLUE));
+    public static Block BLUE_NETHER_BRICK_STAIRS = register("blue_nether_brick_stairs",
+            settings -> new StairsBlock(BLUE_NETHER_BRICKS.getDefaultState(), settings),
+            Block.Settings.copy(BLUE_NETHER_BRICKS));
+    public static SlabBlock BLUE_NETHER_BRICK_SLAB = (SlabBlock) register("blue_nether_brick_slab",
+            SlabBlock::new, Block.Settings.copy(BLUE_NETHER_BRICKS));
+    public static WallBlock BLUE_NETHER_BRICK_WALL = (WallBlock) register("blue_nether_brick_wall",
+            WallBlock::new, Block.Settings.copy(BLUE_NETHER_BRICKS));
+    public static FenceBlock BLUE_NETHER_BRICK_FENCE = (FenceBlock) register("blue_nether_brick_fence",
+            FenceBlock::new, Block.Settings.copy(BLUE_NETHER_BRICKS));
+    public static Block BLUE_CRACKED_NETHER_BRICKS = register("blue_cracked_nether_bricks",
+            Block::new, AbstractBlock.Settings.copy(BLUE_NETHER_BRICKS));
+    public static Block BLUE_CHISELED_NETHER_BRICKS = register("blue_chiseled_nether_bricks",
+            Block::new, AbstractBlock.Settings.copy(BLUE_NETHER_BRICKS));
+
+    //Grimslag Related
+    public static final Block GRIMSLAG = register("grimslag",
+            Block::new,
+            AbstractBlock.Settings.create().mapColor(MapColor.DARK_RED).instrument(NoteBlockInstrument.BASEDRUM).sounds(BlockSoundGroup.NETHERRACK).requiresTool().strength(1.5F,
+                    6.0F));
+    public static Block GRIMSLAG_STAIRS = register("grimslag_stairs",
+            settings -> new StairsBlock(GRIMSLAG.getDefaultState(), settings),
+            Block.Settings.copy(GRIMSLAG));
+    public static SlabBlock GRIMSLAG_SLAB = (SlabBlock) register("grimslag_slab",
+            SlabBlock::new, Block.Settings.copy(GRIMSLAG));
+    public static WallBlock GRIMSLAG_WALL = (WallBlock) register("grimslag_wall",
+            WallBlock::new, Block.Settings.copy(GRIMSLAG));
+
+    public static final Block GRIMSLAG_BRICKS = register("grimslag_bricks",
+            Block::new, AbstractBlock.Settings.copy(GRIMSLAG).sounds(BlockSoundGroup.NETHER_BRICKS));
+    public static Block GRIMSLAG_BRICK_STAIRS = register("grimslag_brick_stairs",
+            settings -> new StairsBlock(GRIMSLAG_BRICKS.getDefaultState(), settings),
+            Block.Settings.copy(GRIMSLAG_BRICKS));
+    public static SlabBlock GRIMSLAG_BRICK_SLAB = (SlabBlock) register("grimslag_brick_slab",
+            SlabBlock::new, Block.Settings.copy(GRIMSLAG_BRICKS));
+    public static WallBlock GRIMSLAG_BRICK_WALL = (WallBlock) register("grimslag_brick_wall",
+            WallBlock::new, Block.Settings.copy(GRIMSLAG_BRICKS));
+
+    public static final Block SMOOTH_GRIMSLAG = register("smooth_grimslag",
+            Block::new, AbstractBlock.Settings.copy(GRIMSLAG));
+    public static Block SMOOTH_GRIMSLAG_STAIRS = register("smooth_grimslag_stairs",
+            settings -> new StairsBlock(SMOOTH_GRIMSLAG.getDefaultState(), settings),
+            Block.Settings.copy(SMOOTH_GRIMSLAG));
+    public static SlabBlock SMOOTH_GRIMSLAG_SLAB = (SlabBlock) register("smooth_grimslag_slab",
+            SlabBlock::new, Block.Settings.copy(SMOOTH_GRIMSLAG));
+    public static WallBlock SMOOTH_GRIMSLAG_WALL = (WallBlock) register("smooth_grimslag_wall",
+            WallBlock::new, Block.Settings.copy(SMOOTH_GRIMSLAG));
+
+    public static final Block GRIM_FIRE = register("grim_fire",
+            GrimFireBlock::new, AbstractBlock.Settings.create().mapColor(MapColor.RED).replaceable().noCollision().breakInstantly().luminance(state -> 15).sounds(BlockSoundGroup.WOOL).pistonBehavior(PistonBehavior.DESTROY));
+
+    public static final Block GRIM_SCONCE = register("grim_sconce",
+            settings -> new GrimSconceBlock(DAParticles.GRIM_FLAME, settings),
+            AbstractBlock.Settings.create().noCollision().breakInstantly().luminance(state -> 14).sounds(BlockSoundGroup.LANTERN).pistonBehavior(PistonBehavior.DESTROY));
+    public static final Block WALL_GRIM_SCONCE = register("wall_grim_sconce",
+            settings -> new WallGrimSconceBlock(DAParticles.GRIM_FLAME, settings),
+            AbstractBlock.Settings.create().noCollision().breakInstantly().luminance(state -> 14).sounds(BlockSoundGroup.LANTERN).pistonBehavior(PistonBehavior.DESTROY));
+
+    //Glowstone Related
+    public static final Block BUDDING_GLOWSTONE = register(
+            "budding_glowstone",
+            BuddingGlowstoneBlock::new,
+            AbstractBlock.Settings.create()
+                    .mapColor(MapColor.PALE_YELLOW)
+                    .instrument(NoteBlockInstrument.PLING)
+                    .ticksRandomly()
+                    .strength(1.5F)
+                    .sounds(BlockSoundGroup.GLASS)
+                    .requiresTool()
+                    .pistonBehavior(PistonBehavior.DESTROY)
+                    .luminance(state -> 15)
+                    .solidBlock(Blocks::never)
+    );
+    public static final Block GLOWSTONE_CLUSTER = register(
+            "glowstone_cluster",
+            settings -> new GlowstoneClusterBlock(7.0F, 10.0F, settings),
+            AbstractBlock.Settings.create()
+                    .mapColor(MapColor.PALE_YELLOW)
+                    .solid()
+                    .nonOpaque()
+                    .sounds(BlockSoundGroup.GLASS)
+                    .strength(0.5F)
+                    .luminance(state -> 12)
+                    .pistonBehavior(PistonBehavior.DESTROY)
+    );
+    public static final Block LARGE_GLOWSTONE_BUD = register(
+            "large_glowstone_bud",
+            settings -> new GlowstoneClusterBlock(5.0F, 10.0F, settings),
+            AbstractBlock.Settings.copyShallow(GLOWSTONE_CLUSTER).sounds(BlockSoundGroup.GLASS).luminance(state -> 8)
+    );
+    public static final Block MEDIUM_GLOWSTONE_BUD = register(
+            "medium_glowstone_bud",
+            settings -> new GlowstoneClusterBlock(4.0F, 10.0F, settings),
+            AbstractBlock.Settings.copyShallow(GLOWSTONE_CLUSTER).sounds(BlockSoundGroup.GLASS).luminance(state -> 6)
+    );
+    public static final Block SMALL_GLOWSTONE_BUD = register(
+            "small_glowstone_bud",
+            settings -> new GlowstoneClusterBlock(3.0F, 8.0F, settings),
+            AbstractBlock.Settings.copyShallow(GLOWSTONE_CLUSTER).sounds(BlockSoundGroup.GLASS).luminance(state -> 4)
+    );
+
+
+    public static final Block GLIMMERSTONE = register("glimmerstone",
+            Block::new, AbstractBlock.Settings.create().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.PLING).strength(0.3F).sounds(BlockSoundGroup.GLASS).luminance(state -> 10).solidBlock(Blocks::never));
+    public static final Block GLIMMER_REDSTONE_LAMP = register("glimmer_redstone_lamp",
+            RedstoneLampBlock::new, AbstractBlock.Settings.create().mapColor(MapColor.TERRACOTTA_ORANGE).luminance(createLightLevelFromLitBlockState(10)).strength(0.3F).sounds(BlockSoundGroup.GLASS).allowsSpawning(Blocks::always));
+
     //Ores
     public static Block NETHER_IRON_ORE = register("nether_iron_ore",
             settings -> new ExperienceDroppingBlock(ConstantIntProvider.create(0), settings), AbstractBlock.Settings.create().mapColor(MapColor.BLACK).instrument(NoteBlockInstrument.BASEDRUM)
@@ -188,6 +322,8 @@ public class ModBlocks {
     public static WallBlock COBBLED_END_STONE_WALL = (WallBlock) register("cobbled_end_stone_wall",
             WallBlock::new, Block.Settings.copy(END_STONE));
 
+    public static Block GLOWING_OBSIDIAN = register("glowing_obsidian",
+            Block::new, AbstractBlock.Settings.copy(Blocks.OBSIDIAN).luminance(state -> 12));
     public static Block VOLATILE_OBSIDIAN = register("volatile_obsidian",
             VolatileObsidianBlock::new, AbstractBlock.Settings.copy(Blocks.OBSIDIAN).luminance(state -> 15));
 
@@ -207,6 +343,17 @@ public class ModBlocks {
             PillarBlock::new, AbstractBlock.Settings.copy(CALCITE));
     public static Block POLISHED_CALCITE_PILLAR = register("polished_calcite_pillar",
             PillarBlock::new, AbstractBlock.Settings.copy(CALCITE));
+
+    //Smooth Blackstone
+    public static Block SMOOTH_BLACKSTONE = register("smooth_blackstone",
+            Block::new, AbstractBlock.Settings.copy(BLACKSTONE));
+    public static Block SMOOTH_BLACKSTONE_STAIRS = register("smooth_blackstone_stairs",
+            settings -> new StairsBlock(SMOOTH_BLACKSTONE.getDefaultState(), settings),
+            Block.Settings.copy(SMOOTH_BLACKSTONE));
+    public static SlabBlock SMOOTH_BLACKSTONE_SLAB = (SlabBlock) register("smooth_blackstone_slab",
+            SlabBlock::new, Block.Settings.copy(SMOOTH_BLACKSTONE));
+    public static WallBlock SMOOTH_BLACKSTONE_WALL = (WallBlock) register("smooth_blackstone_wall",
+            WallBlock::new, Block.Settings.copy(SMOOTH_BLACKSTONE));
 
     //Vegetation
     public static Block VERDANT_SHOOT = register("verdant_shoot",
@@ -240,6 +387,8 @@ public class ModBlocks {
             settings -> new EndFlowerBlock(StatusEffects.RESISTANCE, 7.0F, settings),
             AbstractBlock.Settings.create().mapColor(MapColor.PURPLE).noCollision().breakInstantly().sounds(BlockSoundGroup.GRASS).offset(AbstractBlock.OffsetType.XZ).pistonBehavior(PistonBehavior.DESTROY));
     public static Block POTTED_SEDUM = register("potted_sedum", settings -> new FlowerPotBlock(SEDUM, settings), createFlowerPotSettings());
+
+
 
     //Purgenta Woodset
     public static Block PURGENTA_LOG = register("purgenta_log",
@@ -275,6 +424,12 @@ public class ModBlocks {
                     .instrument(NoteBlockInstrument.BASS).noCollision().strength(0.5F).burnable().pistonBehavior(PistonBehavior.DESTROY));
     public static Block PURGENTA_BUTTON = register("purgenta_button", settings -> new ButtonBlock(BlockSetType.CRIMSON, 30, settings), createButtonSettings());
 
+    public static final Block PURGENTA_SIGN = register(
+            "purgenta_sign",
+            settings -> new SignBlock(WoodType.CRIMSON, settings),
+            AbstractBlock.Settings.create().mapColor(MapColor.PURPLE).solid().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).burnable()
+    );
+
     public static Block PURGENTA_LEAVES = register("purgenta_leaves",
             settings -> new UntintedParticleLeavesBlock(0.01F, DAParticles.PURGENTA_LEAVES, settings),
             AbstractBlock.Settings.create().ticksRandomly().mapColor(MapColor.PALE_YELLOW).strength(1.0F).sounds(BlockSoundGroup.GRASS).nonOpaque());
@@ -283,7 +438,6 @@ public class ModBlocks {
             settings -> new EndSaplingBlock(DASaplingGenerator.PURGENTA, settings),
             AbstractBlock.Settings.create().mapColor(MapColor.GREEN).noCollision().ticksRandomly().breakInstantly().sounds(BlockSoundGroup.GRASS).pistonBehavior(PistonBehavior.DESTROY));
     public static Block POTTED_PURGENTA_SAPLING = register("potted_purgenta_sapling", settings -> new FlowerPotBlock(PURGENTA_SAPLING, settings), createFlowerPotSettings());
-
 
     //Endurtica Woodset
     public static Block ENDURTICA_LOG = register("endurtica_log",
@@ -340,6 +494,16 @@ public class ModBlocks {
         DimensionalAdditions.LOGGER.info("Registering Blocks for " + DimensionalAdditions.MOD_ID);
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(entries -> {
+            entries.addAfter(Blocks.WARPED_NYLIUM, ModBlocks.GRIMSLAG);
+            entries.addAfter(ModBlocks.GRIMSLAG, ModBlocks.GRIMSLAG_STAIRS);
+            entries.addAfter(ModBlocks.GRIMSLAG_STAIRS, ModBlocks.GRIMSLAG_SLAB);
+            entries.addAfter(ModBlocks.GRIMSLAG_SLAB, ModBlocks.GRIMSLAG_WALL);
+
+            entries.addAfter(Blocks.WARPED_WART_BLOCK, ModBlocks.CRIMSON_CAP);
+            entries.addAfter(ModBlocks.CRIMSON_CAP, ModBlocks.WARPED_CAP);
+            entries.addAfter(Blocks.SHROOMLIGHT, ModBlocks.CRIMSON_BUDDING_SHROOMLIGHT);
+            entries.addAfter(ModBlocks.CRIMSON_BUDDING_SHROOMLIGHT, ModBlocks.WARPED_BUDDING_SHROOMLIGHT);
+
             entries.addAfter(Blocks.NETHER_QUARTZ_ORE, ModBlocks.NETHER_IRON_ORE);
             entries.addAfter(ModBlocks.NETHER_IRON_ORE, ModBlocks.END_COAL_ORE);
             entries.addAfter(ModBlocks.END_COAL_ORE, ModBlocks.END_ONYX_ORE);
@@ -391,9 +555,49 @@ public class ModBlocks {
 
             entries.addAfter(Blocks.CALCITE, ModBlocks.CALCITE_PILLAR);
 
+            entries.addBefore(Blocks.CRYING_OBSIDIAN, ModBlocks.GLOWING_OBSIDIAN);
             entries.addAfter(Blocks.CRYING_OBSIDIAN, ModBlocks.VOLATILE_OBSIDIAN);
+
+            entries.addBefore(Blocks.GLOWSTONE, ModBlocks.GLIMMERSTONE);
+            entries.addAfter(Blocks.GLOWSTONE, ModBlocks.BUDDING_GLOWSTONE);
+            entries.addAfter(ModBlocks.BUDDING_GLOWSTONE, ModBlocks.SMALL_GLOWSTONE_BUD);
+            entries.addAfter(ModBlocks.SMALL_GLOWSTONE_BUD, ModBlocks.MEDIUM_GLOWSTONE_BUD);
+            entries.addAfter(ModBlocks.MEDIUM_GLOWSTONE_BUD, ModBlocks.LARGE_GLOWSTONE_BUD);
+            entries.addAfter(ModBlocks.LARGE_GLOWSTONE_BUD, ModBlocks.GLOWSTONE_CLUSTER);
         });
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(entries -> {
+            entries.addAfter(Blocks.RED_NETHER_BRICK_WALL, ModBlocks.RED_NETHER_BRICK_FENCE);
+            entries.addAfter(ModBlocks.RED_NETHER_BRICK_FENCE, ModBlocks.RED_CHISELED_NETHER_BRICKS);
+            entries.addAfter(Blocks.RED_NETHER_BRICKS, ModBlocks.RED_CRACKED_NETHER_BRICKS);
+
+            entries.addAfter(ModBlocks.RED_CHISELED_NETHER_BRICKS, ModBlocks.BLUE_NETHER_BRICKS);
+            entries.addAfter(ModBlocks.BLUE_NETHER_BRICKS, ModBlocks.BLUE_CRACKED_NETHER_BRICKS);
+            entries.addAfter(ModBlocks.BLUE_CRACKED_NETHER_BRICKS, ModBlocks.BLUE_NETHER_BRICK_STAIRS);
+            entries.addAfter(ModBlocks.BLUE_NETHER_BRICK_STAIRS, ModBlocks.BLUE_NETHER_BRICK_SLAB);
+            entries.addAfter(ModBlocks.BLUE_NETHER_BRICK_SLAB, ModBlocks.BLUE_NETHER_BRICK_WALL);
+            entries.addAfter(ModBlocks.BLUE_NETHER_BRICK_WALL, ModBlocks.BLUE_NETHER_BRICK_FENCE);
+            entries.addAfter(ModBlocks.BLUE_NETHER_BRICK_FENCE, ModBlocks.BLUE_CHISELED_NETHER_BRICKS);
+
+            entries.addAfter(Blocks.NETHERRACK, ModBlocks.GRIMSLAG);
+            entries.addAfter(ModBlocks.GRIMSLAG, ModBlocks.GRIMSLAG_STAIRS);
+            entries.addAfter(ModBlocks.GRIMSLAG_STAIRS, ModBlocks.GRIMSLAG_SLAB);
+            entries.addAfter(ModBlocks.GRIMSLAG_SLAB, ModBlocks.GRIMSLAG_WALL);
+
+            entries.addAfter(ModBlocks.GRIMSLAG_WALL, ModBlocks.GRIMSLAG_BRICKS);
+            entries.addAfter(ModBlocks.GRIMSLAG_BRICKS, ModBlocks.GRIMSLAG_BRICK_STAIRS);
+            entries.addAfter(ModBlocks.GRIMSLAG_BRICK_STAIRS, ModBlocks.GRIMSLAG_BRICK_SLAB);
+            entries.addAfter(ModBlocks.GRIMSLAG_BRICK_SLAB, ModBlocks.GRIMSLAG_BRICK_WALL);
+
+            entries.addAfter(ModBlocks.GRIMSLAG_BRICK_WALL, ModBlocks.SMOOTH_GRIMSLAG);
+            entries.addAfter(ModBlocks.SMOOTH_GRIMSLAG, ModBlocks.SMOOTH_GRIMSLAG_STAIRS);
+            entries.addAfter(ModBlocks.SMOOTH_GRIMSLAG_STAIRS, ModBlocks.SMOOTH_GRIMSLAG_SLAB);
+            entries.addAfter(ModBlocks.SMOOTH_GRIMSLAG_SLAB, ModBlocks.SMOOTH_GRIMSLAG_WALL);
+
+            entries.addBefore(Blocks.BLACKSTONE, ModBlocks.SMOOTH_BLACKSTONE);
+            entries.addAfter(ModBlocks.SMOOTH_BLACKSTONE, ModBlocks.SMOOTH_BLACKSTONE_STAIRS);
+            entries.addAfter(ModBlocks.SMOOTH_BLACKSTONE_STAIRS, ModBlocks.SMOOTH_BLACKSTONE_SLAB);
+            entries.addAfter(ModBlocks.SMOOTH_BLACKSTONE_SLAB, ModBlocks.SMOOTH_BLACKSTONE_WALL);
+
             entries.addBefore(Blocks.END_STONE, ModBlocks.SMOOTH_END_STONE_WALL);
             entries.addBefore(ModBlocks.SMOOTH_END_STONE_WALL, ModBlocks.SMOOTH_END_STONE_SLAB);
             entries.addBefore(ModBlocks.SMOOTH_END_STONE_SLAB, ModBlocks.SMOOTH_END_STONE_STAIRS);
@@ -486,6 +690,11 @@ public class ModBlocks {
             entries.addAfter(ModBlocks.ENDURTICA_DOOR, ModBlocks.ENDURTICA_TRAPDOOR);
             entries.addAfter(ModBlocks.ENDURTICA_TRAPDOOR, ModBlocks.ENDURTICA_PRESSURE_PLATE);
             entries.addAfter(ModBlocks.ENDURTICA_PRESSURE_PLATE, ModBlocks.ENDURTICA_BUTTON);
+        });
+
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(entries -> {
+            entries.addAfter(Blocks.REDSTONE_LAMP, ModBlocks.GLIMMER_REDSTONE_LAMP);
+            entries.addAfter(Blocks.GLOWSTONE, ModBlocks.GLIMMERSTONE);
         });
     }
 }

@@ -52,8 +52,8 @@
       }
     },
     "foliage_placer": {
-      "type": "minecraft:dark_oak_foliage_placer",
-      "offset": 1,
+      "type": "dimensional_additions:purgenta_foliage_placer",
+      "offset": 0,
       "radius": 0
     },
     "foliage_provider": {

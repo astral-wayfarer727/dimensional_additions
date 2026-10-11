@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#W#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:nether_bricks",
+    "W": "dimensional_additions:warped_wart"
+  },
+  "result": {
+    "id": "dimensional_additions:blue_nether_bricks",
+    "count": 8
+  }
+}

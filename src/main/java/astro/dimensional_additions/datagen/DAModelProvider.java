@@ -1,15 +1,17 @@
 package astro.dimensional_additions.datagen;
 
+import astro.dimensional_additions.DimensionalAdditions;
 import astro.dimensional_additions.blocks.DriftBerryBushBlock;
 import astro.dimensional_additions.blocks.ModBlocks;
 import astro.dimensional_additions.items.ModItems;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.block.Blocks;
-import net.minecraft.client.data.BlockStateModelGenerator;
-import net.minecraft.client.data.ItemModelGenerator;
-import net.minecraft.client.data.Models;
-import net.minecraft.client.data.TexturedModel;
+import net.minecraft.client.data.*;
+import net.minecraft.client.render.model.json.WeightedVariant;
+import net.minecraft.util.Identifier;
+
+import java.util.Optional;
 
 public class DAModelProvider extends FabricModelProvider {
     public DAModelProvider(FabricDataOutput output) {
@@ -18,6 +20,51 @@ public class DAModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockStateModelGenerator blockStateModelGenerator) {
+        //Red Nether Brick Extras
+        BlockStateModelGenerator.BlockTexturePool redNetherBrickPool = blockStateModelGenerator.registerCubeAllModelTexturePool(Blocks.RED_NETHER_BRICKS);
+        redNetherBrickPool.fence(ModBlocks.RED_NETHER_BRICK_FENCE);
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.RED_CHISELED_NETHER_BRICKS);
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.RED_CRACKED_NETHER_BRICKS);
+
+        //Blue Nether Bricks
+        BlockStateModelGenerator.BlockTexturePool blueNetherBrickPool = blockStateModelGenerator.registerCubeAllModelTexturePool(ModBlocks.BLUE_NETHER_BRICKS);
+        blueNetherBrickPool.stairs(ModBlocks.BLUE_NETHER_BRICK_STAIRS);
+        blueNetherBrickPool.slab(ModBlocks.BLUE_NETHER_BRICK_SLAB);
+        blueNetherBrickPool.wall(ModBlocks.BLUE_NETHER_BRICK_WALL);
+        blueNetherBrickPool.fence(ModBlocks.BLUE_NETHER_BRICK_FENCE);
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.BLUE_CHISELED_NETHER_BRICKS);
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.BLUE_CRACKED_NETHER_BRICKS);
+
+        //Nether Foliage
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.CRIMSON_CAP);
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.WARPED_CAP);
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.CRIMSON_BUDDING_SHROOMLIGHT);
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.WARPED_BUDDING_SHROOMLIGHT);
+
+        //Grimslag
+        BlockStateModelGenerator.BlockTexturePool grimslagPool = blockStateModelGenerator.registerCubeAllModelTexturePool(ModBlocks.GRIMSLAG);
+        grimslagPool.stairs(ModBlocks.GRIMSLAG_STAIRS);
+        grimslagPool.slab(ModBlocks.GRIMSLAG_SLAB);
+        grimslagPool.wall(ModBlocks.GRIMSLAG_WALL);
+        BlockStateModelGenerator.BlockTexturePool grimslagBrickPool = blockStateModelGenerator.registerCubeAllModelTexturePool(ModBlocks.GRIMSLAG_BRICKS);
+        grimslagBrickPool.stairs(ModBlocks.GRIMSLAG_BRICK_STAIRS);
+        grimslagBrickPool.slab(ModBlocks.GRIMSLAG_BRICK_SLAB);
+        grimslagBrickPool.wall(ModBlocks.GRIMSLAG_BRICK_WALL);
+        BlockStateModelGenerator.BlockTexturePool smoothGrimslagPool = blockStateModelGenerator.registerCubeAllModelTexturePool(ModBlocks.SMOOTH_GRIMSLAG);
+        smoothGrimslagPool.stairs(ModBlocks.SMOOTH_GRIMSLAG_STAIRS);
+        smoothGrimslagPool.slab(ModBlocks.SMOOTH_GRIMSLAG_SLAB);
+        smoothGrimslagPool.wall(ModBlocks.SMOOTH_GRIMSLAG_WALL);
+
+        //Glowstone Related
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.GLIMMERSTONE);
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.BUDDING_GLOWSTONE);
+
+        //Smooth Blackstone
+        BlockStateModelGenerator.BlockTexturePool smoothBlackstonePool = blockStateModelGenerator.registerCubeAllModelTexturePool(ModBlocks.SMOOTH_BLACKSTONE);
+        smoothBlackstonePool.stairs(ModBlocks.SMOOTH_BLACKSTONE_STAIRS);
+        smoothBlackstonePool.slab(ModBlocks.SMOOTH_BLACKSTONE_SLAB);
+        smoothBlackstonePool.wall(ModBlocks.SMOOTH_BLACKSTONE_WALL);
+
         //Ores
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.NETHER_IRON_ORE);
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.END_COAL_ORE);
@@ -142,12 +189,17 @@ public class DAModelProvider extends FabricModelProvider {
         BlockStateModelGenerator.BlockTexturePool purpurPool = blockStateModelGenerator.registerCubeAllModelTexturePool(Blocks.PURPUR_BLOCK);
         purpurPool.wall(ModBlocks.PURPUR_BRICK_WALL);
 
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.GLOWING_OBSIDIAN);
         blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.VOLATILE_OBSIDIAN);
     }
 
     @Override
     public void generateItemModels(ItemModelGenerator itemModelGenerator) {
+        itemModelGenerator.register(ModItems.WARPED_WART, Models.GENERATED);
         itemModelGenerator.register(ModItems.NITROGEN_BUCKET, Models.GENERATED);
         itemModelGenerator.register(ModItems.ONYX, Models.GENERATED);
+        itemModelGenerator.register(ModItems.GRIMSLAG_PEBBLE, Models.GENERATED);
+
+        itemModelGenerator.register(ModItems.BASALTRICH_SPAWN_EGG, Models.GENERATED);
     }
 }

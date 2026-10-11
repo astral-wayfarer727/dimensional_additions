@@ -18,12 +18,23 @@ import java.util.List;
 public class DAPlacedFeatures {
 
     //Ores
+    public static final RegistryKey<PlacedFeature> WILD_WART_PLACED_KEY = registerKey("wild_wart_placed");
+
+    public static final RegistryKey<PlacedFeature> GRIMSLAG_ORE_PLACED_KEY = registerKey("grimslag_ore_placed");
+    public static final RegistryKey<PlacedFeature> GRIM_FIRE_PLACED_KEY = registerKey("patch_grim_fire");
+    public static final RegistryKey<PlacedFeature> LAVA_ISLAND_PLACED_KEY = registerKey("lava_island");
+
+    public static final RegistryKey<PlacedFeature> QUARTZ_GEODE_PLACED_KEY = registerKey("quartz_geode_placed");
+
     public static final RegistryKey<PlacedFeature> NETHER_IRON_ORE_PLACED_KEY = registerKey("nether_iron_ore_placed");
     public static final RegistryKey<PlacedFeature> END_COAL_ORE_PLACED_KEY = registerKey("end_coal_ore_placed");
     public static final RegistryKey<PlacedFeature> END_DIAMOND_ORE_PLACED_KEY = registerKey("end_diamond_ore_placed");
 
     public static void bootstrap(Registerable<PlacedFeature> context) {
         var configuredFeatureRegistryEntryLookup = context.getRegistryLookup(RegistryKeys.CONFIGURED_FEATURE);
+
+        register(context, GRIMSLAG_ORE_PLACED_KEY, configuredFeatureRegistryEntryLookup.getOrThrow(DAConfiguredFeatures.GRIMSLAG_ORE_KEY),
+                modifiersWithCount(20, HeightRangePlacementModifier.trapezoid(YOffset.aboveBottom(0), YOffset.fixed(62))));
 
         register(context, NETHER_IRON_ORE_PLACED_KEY, configuredFeatureRegistryEntryLookup.getOrThrow(DAConfiguredFeatures.NETHER_IRON_ORE_KEY),
                 modifiersWithCount(40, HeightRangePlacementModifier.uniform(YOffset.fixed(10), YOffset.belowTop(6))));

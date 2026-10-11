@@ -1,0 +1,70 @@
+{
+  "type": "minecraft:tree",
+  "config": {
+    "decorators": [],
+    "dirt_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:netherrack"
+      }
+    },
+    "foliage_placer": {
+      "type": "dimensional_additions:warped_foliage_placer",
+      "height": 4,
+      "offset": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 1,
+        "max_inclusive": 2
+      },
+      "radius": 1
+    },
+    "foliage_provider": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "dimensional_additions:warped_cap",
+            "Properties": {
+              "distance": "7",
+              "persistent": "false"
+            }
+          },
+          "weight": 30
+        },
+        {
+          "data": {
+            "Name": "dimensional_additions:warped_budding_shroomlight",
+            "Properties": {
+              "distance": "7",
+              "persistent": "false"
+            }
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "force_dirt": false,
+    "ignore_vines": true,
+    "minimum_size": {
+      "type": "minecraft:two_layers_feature_size",
+      "limit": 2,
+      "lower_size": 2,
+      "upper_size": 2
+    },
+    "trunk_placer": {
+      "type": "minecraft:straight_trunk_placer",
+      "base_height": 5,
+      "height_rand_a": 3,
+      "height_rand_b": 2
+    },
+    "trunk_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:warped_stem",
+        "Properties": {
+          "axis": "y"
+        }
+      }
+    }
+  }
+}

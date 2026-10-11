@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#",
+    "="
+  ],
+  "key": {
+    "#": "dimensional_additions:grimslag_pebble",
+    "=": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "dimensional_additions:grim_sconce_item",
+    "count": 4
+  }
+}

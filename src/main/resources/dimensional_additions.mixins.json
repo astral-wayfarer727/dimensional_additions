@@ -3,7 +3,11 @@
 	"package": "astro.dimensional_additions.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
-		"LandPathNodeMakerMixin"
+		"LandPathNodeMakerMixin",
+		"FoliagePlacerTypeInvoker",
+		"TrunkPlacerTypeInvoker",
+		"FungusBlockMixin",
+		"AbstractFireBlockMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

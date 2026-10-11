@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "dimensional_additions:block/glimmer_redstone_lamp"
+    },
+    "lit=true": {
+      "model": "dimensional_additions:block/glimmer_redstone_lamp_on"
+    }
+  }
+}

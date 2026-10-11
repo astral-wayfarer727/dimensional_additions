@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "dimensional_additions:blue_nether_bricks",
+  "result": {
+    "id": "dimensional_additions:blue_chiseled_nether_bricks"
+  }
+}

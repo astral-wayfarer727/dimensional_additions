@@ -1,0 +1,41 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 5,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/bridge_end_a",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 5,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/bridge_end_b",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/bridge_end_balcony",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/blaze_tower",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
+}

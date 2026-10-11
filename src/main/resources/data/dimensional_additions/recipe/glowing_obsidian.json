@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#G#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:obsidian",
+    "G": "dimensional_additions:grimslag"
+  },
+  "result": {
+    "id": "dimensional_additions:glowing_obsidian",
+    "count": 8
+  }
+}

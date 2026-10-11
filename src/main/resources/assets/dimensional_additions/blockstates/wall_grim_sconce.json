@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "dimensional_additions:block/wall_grim_sconce",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "dimensional_additions:block/wall_grim_sconce"
+    },
+    "facing=south": {
+      "model": "dimensional_additions:block/wall_grim_sconce",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dimensional_additions:block/wall_grim_sconce",
+      "y": 270
+    }
+  }
+}

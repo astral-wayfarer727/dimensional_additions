@@ -22,6 +22,9 @@ public class LandPathNodeMakerMixin {
 		if (blockState.isOf(ModBlocks.ENDURTICA_ROOTS)) {
 			cir.setReturnValue(PathNodeType.DAMAGE_OTHER);
 		}
+		if (blockState.isOf(ModBlocks.GRIM_FIRE)) {
+			cir.setReturnValue(PathNodeType.DAMAGE_FIRE);
+		}
 		if (blockState.isOf(ModBlocks.TALL_ROSE_SHOOT)) {
 			cir.setReturnValue(PathNodeType.DAMAGE_CAUTIOUS);
 		}

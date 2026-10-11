@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:cave",
+  "config": {
+    "floor_level": {
+      "type": "minecraft:uniform",
+      "max_exclusive": -0.4,
+      "min_inclusive": -1.0
+    },
+    "horizontal_radius_multiplier": {
+      "type": "minecraft:uniform",
+      "max_exclusive": 4.8,
+      "min_inclusive": 1.8
+    },
+    "lava_level": {
+      "above_bottom": 10
+    },
+    "probability": 0.3,
+    "replaceable": "#minecraft:nether_carver_replaceables",
+    "vertical_radius_multiplier": {
+      "type": "minecraft:uniform",
+      "max_exclusive": 1.8,
+      "min_inclusive": 1.5
+    },
+    "y": {
+      "type": "minecraft:uniform",
+      "max_inclusive": {
+        "below_top": 45
+      },
+      "min_inclusive": {
+        "above_bottom": 190
+      }
+    },
+    "yScale": {
+      "type": "minecraft:uniform",
+      "max_exclusive": 1.2,
+      "min_inclusive": 0.3
+    }
+  }
+}

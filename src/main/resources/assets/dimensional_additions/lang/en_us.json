@@ -1,4 +1,56 @@
 {
+  "block.dimensional_additions.red_nether_brick_fence": "Red Nether Brick Fence",
+  "block.dimensional_additions.red_chiseled_nether_bricks": "Red Chiseled Nether Bricks",
+  "block.dimensional_additions.red_cracked_nether_bricks": "Red Cracked Nether Bricks",
+
+  "block.dimensional_additions.blue_nether_bricks": "Blue Nether Bricks",
+  "block.dimensional_additions.blue_nether_brick_stairs": "Blue Nether Brick Stairs",
+  "block.dimensional_additions.blue_nether_brick_slab": "Blue Nether Brick Slab",
+  "block.dimensional_additions.blue_nether_brick_wall": "Blue Nether Brick Wall",
+  "block.dimensional_additions.blue_nether_brick_fence": "Blue Nether Brick Fence",
+  "block.dimensional_additions.blue_chiseled_nether_bricks": "Blue Chiseled Nether Bricks",
+  "block.dimensional_additions.blue_cracked_nether_bricks": "Blue Cracked Nether Bricks",
+
+  "item.dimensional_additions.warped_wart": "Warped Wart",
+
+  "item.dimensional_additions.basaltrich_spawn_egg": "Basaltrich Spawn Egg",
+
+  "block.dimensional_additions.grimslag": "Grimslag",
+  "block.dimensional_additions.grimslag_stairs": "Grimslag Stairs",
+  "block.dimensional_additions.grimslag_slab": "Grimslag Slab",
+  "block.dimensional_additions.grimslag_wall": "Grimslag Wall",
+  "block.dimensional_additions.grimslag_bricks": "Grimslag Bricks",
+  "block.dimensional_additions.grimslag_brick_stairs": "Grimslag Brick Stairs",
+  "block.dimensional_additions.grimslag_brick_slab": "Grimslag Brick Slab",
+  "block.dimensional_additions.grimslag_brick_wall": "Grimslag Brick Wall",
+  "block.dimensional_additions.smooth_grimslag": "Smooth Grimslag",
+  "block.dimensional_additions.smooth_grimslag_stairs": "Smooth Grimslag Stairs",
+  "block.dimensional_additions.smooth_grimslag_slab": "Smooth Grimslag Slab",
+  "block.dimensional_additions.smooth_grimslag_wall": "Smooth Grimslag Wall",
+  "item.dimensional_additions.grimslag_pebble": "Grimslag Pebble",
+
+  "block.dimensional_additions.grim_sconce": "Grim Sconce",
+  "block.dimensional_additions.wall_grim_sconce": "Wall Grim Sconce",
+  "item.dimensional_additions.grim_sconce_item": "Grim Sconce",
+
+  "block.dimensional_additions.smooth_blackstone": "Smooth Blackstone",
+  "block.dimensional_additions.smooth_blackstone_stairs": "Smooth Blackstone Stairs",
+  "block.dimensional_additions.smooth_blackstone_slab": "Smooth Blackstone Slab",
+  "block.dimensional_additions.smooth_blackstone_wall": "Smooth Blackstone Wall",
+
+  "block.dimensional_additions.glimmerstone": "Glimmerstone",
+  "block.dimensional_additions.glimmer_redstone_lamp": "Glimmer Redstone Lamp",
+  "block.dimensional_additions.budding_glowstone": "Budding Glowstone",
+  "block.dimensional_additions.small_glowstone_bud": "Small Glowstone Bud",
+  "block.dimensional_additions.medium_glowstone_bud": "Medium Glowstone Bud",
+  "block.dimensional_additions.large_glowstone_bud": "Large Glowstone Bud",
+  "block.dimensional_additions.glowstone_cluster": "Glowstone Cluster",
+
+  "block.dimensional_additions.crimson_cap": "Crimson Cap",
+  "block.dimensional_additions.warped_cap": "Warped Cap",
+  "block.dimensional_additions.crimson_budding_shroomlight": "Crimson Budding Shroomlight",
+  "block.dimensional_additions.warped_budding_shroomlight": "Warped Budding Shroomlight",
+  
   "block.dimensional_additions.nether_iron_ore": "Nether Iron Ore",
   "block.dimensional_additions.end_coal_ore": "End Coal Ore",
   "block.dimensional_additions.end_onyx_ore": "End Onyx Ore",
@@ -95,6 +147,7 @@
   "block.dimensional_additions.sedum": "Sedum",
   "block.dimensional_additions.pygmy_chorus": "Pygmy Chorus",
 
+  "block.dimensional_additions.glowing_obsidian": "Glowing Obsidian",
   "block.dimensional_additions.volatile_obsidian": "Volatile Obsidian",
 
   "block.dimensional_additions.onyx_block": "Onyx Block",
@@ -145,6 +198,7 @@
 
   "item.dimensional_additions.onyx": "Onyx",
 
+  "biome.dimensional_additions.glowstone_caves": "Glowstone Caves",
   "biome.dimensional_additions.endurtica_forest": "Endurtica Forest",
   "biome.dimensional_additions.purgenta_forest": "Purgenta Forest",
   "biome.dimensional_additions.calcite_crags": "Calcite Crags",
@@ -152,5 +206,8 @@
   "biome.dimensional_additions.endurtica_islands": "Endurtica Islands",
   "biome.dimensional_additions.purgenta_islands": "Purgenta Islands",
   "biome.dimensional_additions.calcite_islands": "Calcite Islands",
-  "biome.dimensional_additions.nitrogen_islands": "Nitrogen Islands"
+  "biome.dimensional_additions.nitrogen_islands": "Nitrogen Islands",
+
+  "entity.dimensional_additions.basaltrich": "Basaltrich",
+  "entity.dimensional_additions.floavis": "Floavis"
 }
