@@ -2,6 +2,12 @@
   "replace": false,
   "values": [
     "dimensional_additions:endurtica_forest",
-    "dimensional_additions:purgenta_forest"
+    "dimensional_additions:endurtica_islands",
+    "dimensional_additions:purgenta_forest",
+    "dimensional_additions:purgenta_islands",
+    "dimensional_additions:calcite_crags",
+    "dimensional_additions:calcite_islands",
+    "dimensional_additions:nitrogen_lakes",
+    "dimensional_additions:nitrogen_islands"
   ]
 }

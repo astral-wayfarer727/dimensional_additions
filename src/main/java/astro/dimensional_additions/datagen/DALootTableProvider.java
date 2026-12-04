@@ -89,6 +89,9 @@ public class DALootTableProvider extends FabricBlockLootTableProvider {RegistryW
         addDrop(ModBlocks.PURGENTA_TRAPDOOR);
         addDrop(ModBlocks.PURGENTA_PRESSURE_PLATE);
         addDrop(ModBlocks.PURGENTA_BUTTON);
+        addDrop(ModBlocks.PURGENTA_SIGN);
+        addDrop(ModBlocks.PURGENTA_HANGING_SIGN);
+        addDrop(ModBlocks.PURGENTA_SHELF);
         
         //Endurtica Woodset
         addDrop(ModBlocks.ENDURTICA_LOG);
@@ -106,6 +109,9 @@ public class DALootTableProvider extends FabricBlockLootTableProvider {RegistryW
         addDrop(ModBlocks.ENDURTICA_TRAPDOOR);
         addDrop(ModBlocks.ENDURTICA_PRESSURE_PLATE);
         addDrop(ModBlocks.ENDURTICA_BUTTON);
+        addDrop(ModBlocks.ENDURTICA_SIGN);
+        addDrop(ModBlocks.ENDURTICA_HANGING_SIGN);
+        addDrop(ModBlocks.ENDURTICA_SHELF);
 
         //End Regolith
         addDrop(ModBlocks.SMOOTH_END_STONE_STAIRS);

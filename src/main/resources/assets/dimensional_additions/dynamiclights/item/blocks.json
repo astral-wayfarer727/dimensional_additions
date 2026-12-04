@@ -1,0 +1,19 @@
+{
+  "match": {
+    "items": [
+      "dimensional_additions:crimson_budding_shroomlight",
+      "dimensional_additions:warped_budding_shroomlight",
+      "dimensional_additions:budding_glowstone",
+      "dimensional_additions:glowstone_cluster",
+      "dimensional_additions:large_glowstone_bud",
+      "dimensional_additions:medium_glowstone_bud",
+      "dimensional_additions:small_glowstone_bud",
+      "dimensional_additions:glimmerstone",
+      "dimensional_additions:volatile_obsidian",
+      "dimensional_additions:verdant_shoot_bloom"
+    ]
+  },
+  "luminance": {
+    "type": "block_self"
+  }
+}

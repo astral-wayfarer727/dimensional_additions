@@ -27,6 +27,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.fluid.FluidState;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.loot.LootTables;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.tag.BlockTags;
@@ -56,6 +57,12 @@ public class BasaltrichEntity extends AbstractHorseEntity {
     public final AnimationState jumpAnimationState = new AnimationState();
     public final AnimationState fallAnimationState = new AnimationState();
     public final AnimationState sprintAnimationState = new AnimationState();
+    public float flapProgress;
+    public float maxWingDeviation;
+    public float lastMaxWingDeviation;
+    public float lastFlapProgress;
+    public float flapSpeed = 1.0F;
+    private float field_28639 = 1.0F;
     protected boolean jumping;
     @Nullable
     private TemptGoal temptGoal;
@@ -87,6 +94,26 @@ public class BasaltrichEntity extends AbstractHorseEntity {
     @Override
     public EntityDimensions getBaseDimensions(EntityPose pose) {
         return this.isBaby() ? BABY_BASE_DIMENSIONS : super.getBaseDimensions(pose);
+    }
+
+    @Override
+    public void tickMovement() {
+        super.tickMovement();
+        this.lastFlapProgress = this.flapProgress;
+        this.lastMaxWingDeviation = this.maxWingDeviation;
+        this.maxWingDeviation = this.maxWingDeviation + (this.isOnGround() ? -1.0F : 4.0F) * 0.3F;
+        this.maxWingDeviation = MathHelper.clamp(this.maxWingDeviation, 0.0F, 1.0F);
+        if (!this.isOnGround() && this.flapSpeed < 1.5F) {
+            this.flapSpeed = 1.5F;
+        }
+
+        this.flapSpeed *= 0.9F;
+        Vec3d vec3d = this.getVelocity();
+        if (!this.isOnGround() && vec3d.y < 0.0) {
+            this.setVelocity(vec3d.multiply(1.0, 0.6, 1.0));
+        }
+
+        this.flapProgress = this.flapProgress + this.flapSpeed * 2.0F;
     }
 
     @Override
@@ -212,6 +239,16 @@ public class BasaltrichEntity extends AbstractHorseEntity {
                 this.fallAnimationState.stop();
             }
         }
+    }
+
+    @Override
+    protected boolean isFlappingWings() {
+        return this.speed > this.field_28639;
+    }
+
+    @Override
+    protected void addFlapEffects() {
+        this.field_28639 = this.speed + this.maxWingDeviation / 2.0F;
     }
 
 
@@ -373,7 +410,6 @@ public class BasaltrichEntity extends AbstractHorseEntity {
 
 
     //Mount Logic
-
     @Override
     protected boolean canAddPassenger(Entity passenger) {
         return !this.hasPassengers() && !this.isSubmergedIn(FluidTags.LAVA);
@@ -426,7 +462,7 @@ public class BasaltrichEntity extends AbstractHorseEntity {
     protected Vec3d getPassengerAttachmentPos(Entity passenger, EntityDimensions dimensions, float scaleFactor) {
         return super.getPassengerAttachmentPos(passenger, dimensions, scaleFactor)
                 .add(
-                        new Vec3d(0.0, -0.15, -0.15 * scaleFactor)
+                        new Vec3d(0.0, -0.2, -0.15 * scaleFactor)
                                 .rotateY(-this.getYaw() * (float) (Math.PI / 180.0))
                 );
     }
@@ -462,10 +498,7 @@ public class BasaltrichEntity extends AbstractHorseEntity {
 
 
 
-
-
     //Pathfinding and Physics
-
     @Override
     protected EntityNavigation createNavigation(World world) {
         return new Navigation(this, world);
@@ -487,10 +520,6 @@ public class BasaltrichEntity extends AbstractHorseEntity {
 
     @Override
     public void fall(double heightDifference, boolean onGround, BlockState state, BlockPos landedPosition) {
-        Vec3d vec3d = this.getVelocity();
-        if (!this.isOnGround() && vec3d.y < 0.0) {
-            this.setVelocity(vec3d.multiply(1.0, 0.6, 1.0));
-        }
         if (this.isInLava()) {
             this.onLanding();
         } else {

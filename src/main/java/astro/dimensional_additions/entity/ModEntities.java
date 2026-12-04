@@ -14,7 +14,7 @@ import net.minecraft.util.Identifier;
 public class ModEntities {
 
     public static final EntityType<BasaltrichEntity> BASALTRICH = Registry.register(Registries.ENTITY_TYPE, Identifier.of(DimensionalAdditions.MOD_ID, "basaltrich"),
-            EntityType.Builder.create(BasaltrichEntity::new, SpawnGroup.CREATURE).dimensions(0.975F, 1.975F).eyeHeight(1.970F).build(RegistryKey.of(RegistryKeys.ENTITY_TYPE,
+            EntityType.Builder.create(BasaltrichEntity::new, SpawnGroup.CREATURE).dimensions(0.975F, 1.925F).eyeHeight(1.920F).build(RegistryKey.of(RegistryKeys.ENTITY_TYPE,
                     Identifier.of(DimensionalAdditions.MOD_ID, "basaltrich"))));
 
     public static void registerModEntities() {

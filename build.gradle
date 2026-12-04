@@ -10,6 +10,10 @@ repositories {
 	maven {
 		url = "https://api.modrinth.com/maven"
 	}
+	maven {
+		name = 'TerraformersMC'
+		url = 'https://maven.terraformersmc.com/'
+	}
 }
 
 fabricApi {
@@ -27,6 +31,8 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	modImplementation "maven.modrinth:lithostitched:1.7.2-fabric-21.11"
+	modImplementation "com.terraformersmc.terraform-api:terraform-wood-api-v1:16.0.0"
+	include "com.terraformersmc.terraform-api:terraform-wood-api-v1:16.0.0"
 	
 }
 

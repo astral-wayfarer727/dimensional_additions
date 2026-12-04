@@ -3,8 +3,12 @@ package astro.dimensional_additions.blocks;
 import astro.dimensional_additions.DimensionalAdditions;
 import astro.dimensional_additions.particles.DAParticles;
 import astro.dimensional_additions.world.tree.DASaplingGenerator;
+import com.terraformersmc.terraform.sign.api.block.TerraformSignBlockHelper;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
+import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
 import net.minecraft.block.*;
+import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.block.enums.NoteBlockInstrument;
 import net.minecraft.block.piston.PistonBehavior;
 import net.minecraft.entity.effect.StatusEffects;
@@ -15,6 +19,7 @@ import net.minecraft.particle.TintedParticleEffect;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.sound.BlockSoundGroup;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.intprovider.ConstantIntProvider;
@@ -33,6 +38,17 @@ public class ModBlocks {
         Items.register(block);
         return block;
     }
+
+    private static AbstractBlock.Settings copyLootTable(Block block, boolean copyTranslationKey) {
+        AbstractBlock.Settings settings = AbstractBlock.Settings.copy(block);
+        AbstractBlock.Settings settings2 = settings.lootTable(block.getLootTableKey());
+        if (copyTranslationKey) {
+            settings2 = settings2.overrideTranslationKey(block.getTranslationKey());
+        }
+
+        return settings2;
+    }
+
     //Nether Foliage
     public static Block CRIMSON_CAP = register("crimson_cap",
             settings -> new UntintedParticleLeavesBlock(0.01f, ParticleTypes.CRIMSON_SPORE, settings),
@@ -391,6 +407,19 @@ public class ModBlocks {
 
 
     //Purgenta Woodset
+    public static final BlockSetType PURGENTA = new BlockSetType("purgenta", true, true, true,
+            BlockSetType.ActivationRule.EVERYTHING, BlockSoundGroup.NETHER_WOOD,
+            SoundEvents.BLOCK_NETHER_WOOD_DOOR_CLOSE, SoundEvents.BLOCK_NETHER_WOOD_DOOR_OPEN,
+            SoundEvents.BLOCK_NETHER_WOOD_TRAPDOOR_CLOSE, SoundEvents.BLOCK_NETHER_WOOD_TRAPDOOR_OPEN,
+            SoundEvents.BLOCK_NETHER_WOOD_PRESSURE_PLATE_CLICK_OFF,
+            SoundEvents.BLOCK_NETHER_WOOD_PRESSURE_PLATE_CLICK_ON, SoundEvents.BLOCK_NETHER_WOOD_BUTTON_CLICK_OFF,
+            SoundEvents.BLOCK_NETHER_WOOD_BUTTON_CLICK_ON);
+
+    public static final WoodType PURGENTA_TYPE = WoodTypeBuilder.copyOf(WoodType.CRIMSON)
+            .register(Identifier.of(DimensionalAdditions.MOD_ID, "purgenta"),
+                    BlockSetTypeBuilder.copyOf(BlockSetType.CRIMSON)
+                            .register(Identifier.of(DimensionalAdditions.MOD_ID, "purgenta")));
+
     public static Block PURGENTA_LOG = register("purgenta_log",
             PillarBlock::new, createLogSettings(MapColor.TERRACOTTA_PURPLE, MapColor.PURPLE, BlockSoundGroup.NETHER_STEM));
     public static Block PURGENTA_WOOD = register("purgenta_wood",
@@ -423,12 +452,27 @@ public class ModBlocks {
             settings -> new PressurePlateBlock(BlockSetType.CRIMSON, settings), AbstractBlock.Settings.create().mapColor(PURGENTA_PLANKS.getDefaultMapColor()).solid()
                     .instrument(NoteBlockInstrument.BASS).noCollision().strength(0.5F).burnable().pistonBehavior(PistonBehavior.DESTROY));
     public static Block PURGENTA_BUTTON = register("purgenta_button", settings -> new ButtonBlock(BlockSetType.CRIMSON, 30, settings), createButtonSettings());
+    
+    public static final SignBlock PURGENTA_SIGN = TerraformSignBlockHelper.registerSignBlock(
+            Identifier.of(DimensionalAdditions.MOD_ID, "purgenta_sign"),
+            settings -> new SignBlock(PURGENTA_TYPE, settings), AbstractBlock.Settings.copy(Blocks.BIRCH_SIGN)
+                    .mapColor(MapColor.TERRACOTTA_RED));
+    public static final WallSignBlock PURGENTA_WALL_SIGN = TerraformSignBlockHelper.registerSignBlock(
+            Identifier.of(DimensionalAdditions.MOD_ID, "purgenta_wall_sign"),
+            settings -> new WallSignBlock(PURGENTA_TYPE, settings),
+            copyLootTable(PURGENTA_SIGN, true).mapColor(MapColor.TERRACOTTA_RED));
 
-    public static final Block PURGENTA_SIGN = register(
-            "purgenta_sign",
-            settings -> new SignBlock(WoodType.CRIMSON, settings),
-            AbstractBlock.Settings.create().mapColor(MapColor.PURPLE).solid().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).burnable()
-    );
+    public static final HangingSignBlock PURGENTA_HANGING_SIGN = TerraformSignBlockHelper.registerSignBlock(
+            Identifier.of(DimensionalAdditions.MOD_ID, "purgenta_hanging_sign"),
+            settings -> new HangingSignBlock(PURGENTA_TYPE, settings),
+            AbstractBlock.Settings.copy(Blocks.BIRCH_HANGING_SIGN).mapColor(MapColor.TERRACOTTA_RED));
+    public static final WallHangingSignBlock PURGENTA_WALL_HANGING_SIGN = TerraformSignBlockHelper.registerSignBlock(
+            Identifier.of(DimensionalAdditions.MOD_ID, "purgenta_wall_hanging_sign"),
+            settings -> new WallHangingSignBlock(PURGENTA_TYPE, settings),
+            copyLootTable(PURGENTA_HANGING_SIGN, true).mapColor(MapColor.TERRACOTTA_RED));
+
+    public static final Block PURGENTA_SHELF = register("purgenta_shelf", ShelfBlock::new,
+            AbstractBlock.Settings.copy(BIRCH_SHELF).mapColor(PURGENTA_PLANKS.getDefaultMapColor()));
 
     public static Block PURGENTA_LEAVES = register("purgenta_leaves",
             settings -> new UntintedParticleLeavesBlock(0.01F, DAParticles.PURGENTA_LEAVES, settings),
@@ -440,6 +484,19 @@ public class ModBlocks {
     public static Block POTTED_PURGENTA_SAPLING = register("potted_purgenta_sapling", settings -> new FlowerPotBlock(PURGENTA_SAPLING, settings), createFlowerPotSettings());
 
     //Endurtica Woodset
+    public static final BlockSetType ENDURTICA = new BlockSetType("endurtica", true, true, true,
+            BlockSetType.ActivationRule.EVERYTHING, BlockSoundGroup.NETHER_WOOD,
+            SoundEvents.BLOCK_NETHER_WOOD_DOOR_CLOSE, SoundEvents.BLOCK_NETHER_WOOD_DOOR_OPEN,
+            SoundEvents.BLOCK_NETHER_WOOD_TRAPDOOR_CLOSE, SoundEvents.BLOCK_NETHER_WOOD_TRAPDOOR_OPEN,
+            SoundEvents.BLOCK_NETHER_WOOD_PRESSURE_PLATE_CLICK_OFF,
+            SoundEvents.BLOCK_NETHER_WOOD_PRESSURE_PLATE_CLICK_ON, SoundEvents.BLOCK_NETHER_WOOD_BUTTON_CLICK_OFF,
+            SoundEvents.BLOCK_NETHER_WOOD_BUTTON_CLICK_ON);
+
+    public static final WoodType ENDURTICA_TYPE = WoodTypeBuilder.copyOf(WoodType.WARPED)
+            .register(Identifier.of(DimensionalAdditions.MOD_ID, "endurtica"),
+                    BlockSetTypeBuilder.copyOf(BlockSetType.WARPED)
+                            .register(Identifier.of(DimensionalAdditions.MOD_ID, "endurtica")));
+
     public static Block ENDURTICA_LOG = register("endurtica_log",
             PillarBlock::new, createLogSettings(MapColor.LIGHT_GRAY, MapColor.BLACK, BlockSoundGroup.NETHER_STEM));
     public static Block ENDURTICA_WOOD = register("endurtica_wood",
@@ -473,6 +530,27 @@ public class ModBlocks {
                     .instrument(NoteBlockInstrument.BASS).noCollision().strength(0.5F).burnable().pistonBehavior(PistonBehavior.DESTROY));
     public static Block ENDURTICA_BUTTON = register("endurtica_button", settings -> new ButtonBlock(BlockSetType.WARPED, 30, settings), createButtonSettings());
 
+    public static final SignBlock ENDURTICA_SIGN = TerraformSignBlockHelper.registerSignBlock(
+            Identifier.of(DimensionalAdditions.MOD_ID, "endurtica_sign"),
+            settings -> new SignBlock(ENDURTICA_TYPE, settings), AbstractBlock.Settings.copy(Blocks.BIRCH_SIGN)
+                    .mapColor(MapColor.TERRACOTTA_RED));
+    public static final WallSignBlock ENDURTICA_WALL_SIGN = TerraformSignBlockHelper.registerSignBlock(
+            Identifier.of(DimensionalAdditions.MOD_ID, "endurtica_wall_sign"),
+            settings -> new WallSignBlock(ENDURTICA_TYPE, settings),
+            copyLootTable(ENDURTICA_SIGN, true).mapColor(MapColor.TERRACOTTA_RED));
+
+    public static final HangingSignBlock ENDURTICA_HANGING_SIGN = TerraformSignBlockHelper.registerSignBlock(
+            Identifier.of(DimensionalAdditions.MOD_ID, "endurtica_hanging_sign"),
+            settings -> new HangingSignBlock(ENDURTICA_TYPE, settings),
+            AbstractBlock.Settings.copy(Blocks.BIRCH_HANGING_SIGN).mapColor(MapColor.TERRACOTTA_RED));
+    public static final WallHangingSignBlock ENDURTICA_WALL_HANGING_SIGN = TerraformSignBlockHelper.registerSignBlock(
+            Identifier.of(DimensionalAdditions.MOD_ID, "endurtica_wall_hanging_sign"),
+            settings -> new WallHangingSignBlock(ENDURTICA_TYPE, settings),
+            copyLootTable(ENDURTICA_HANGING_SIGN, true).mapColor(MapColor.TERRACOTTA_RED));
+
+    public static final Block ENDURTICA_SHELF = register("endurtica_shelf", ShelfBlock::new,
+            AbstractBlock.Settings.copy(BIRCH_SHELF).mapColor(ENDURTICA_PLANKS.getDefaultMapColor()));
+
     public static Block ENDURTICA_LEAVES = register("endurtica_leaves",
             settings -> new UntintedParticleLeavesBlock(0.0F, TintedParticleEffect.create(ParticleTypes.TINTED_LEAVES, 1743149), settings),
             AbstractBlock.Settings.create().ticksRandomly().mapColor(MapColor.DARK_GREEN).strength(1.0F).sounds(BlockSoundGroup.GRASS).nonOpaque());
@@ -492,6 +570,9 @@ public class ModBlocks {
 
     public static void registerBlocks() {
         DimensionalAdditions.LOGGER.info("Registering Blocks for " + DimensionalAdditions.MOD_ID);
+
+        BlockEntityType.SHELF.addSupportedBlock(PURGENTA_SHELF);
+        BlockEntityType.SHELF.addSupportedBlock(ENDURTICA_SHELF);
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(entries -> {
             entries.addAfter(Blocks.WARPED_NYLIUM, ModBlocks.GRIMSLAG);
@@ -695,6 +776,8 @@ public class ModBlocks {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(entries -> {
             entries.addAfter(Blocks.REDSTONE_LAMP, ModBlocks.GLIMMER_REDSTONE_LAMP);
             entries.addAfter(Blocks.GLOWSTONE, ModBlocks.GLIMMERSTONE);
+            entries.addAfter(Blocks.WARPED_SHELF, ModBlocks.PURGENTA_SHELF);
+            entries.addAfter(ModBlocks.PURGENTA_SHELF, ModBlocks.ENDURTICA_SHELF);
         });
     }
 }

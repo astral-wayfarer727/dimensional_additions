@@ -1,0 +1,12 @@
+{
+  "match": {
+    "items": [
+      "dimensional_additions:grim_sconce_item",
+      "dimensional_additions:glowing_obsidian"
+    ]
+  },
+  "luminance": {
+    "type": "block_self"
+  },
+  "water_sensitive": true
+}

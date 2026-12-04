@@ -17,6 +17,7 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
 
 @Environment(EnvType.CLIENT)
 public class BasaltrichRenderer extends MobEntityRenderer<BasaltrichEntity, BasaltrichRenderState, BasaltrichModel> {
@@ -57,6 +58,8 @@ public class BasaltrichRenderer extends MobEntityRenderer<BasaltrichEntity, Basa
         basaltrichRenderState.hasPassengers = basaltrichEntity.hasPassengers();
         basaltrichRenderState.jumpAnimationState.copyFrom(basaltrichEntity.jumpAnimationState);
         basaltrichRenderState.fallAnimationState.copyFrom(basaltrichEntity.fallAnimationState);
+        basaltrichRenderState.flapProgress = MathHelper.lerp(f, basaltrichEntity.lastFlapProgress, basaltrichEntity.flapProgress);
+        basaltrichRenderState.maxWingDeviation = MathHelper.lerp(f, basaltrichEntity.lastMaxWingDeviation, basaltrichEntity.maxWingDeviation);
         basaltrichRenderState.sprintAnimationState.copyFrom(basaltrichEntity.sprintAnimationState);
     }
 

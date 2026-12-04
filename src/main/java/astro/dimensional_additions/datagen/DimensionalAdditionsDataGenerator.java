@@ -15,6 +15,8 @@ public class DimensionalAdditionsDataGenerator implements DataGeneratorEntrypoin
         pack.addProvider(DAModelProvider::new);
         pack.addProvider(DAWorldGenerator::new);
         pack.addProvider(DALootTableProvider::new);
+        pack.addProvider(DABlockTagProvider::new);
+        pack.addProvider(DAItemTagProvider::new);
     }
 
     @Override

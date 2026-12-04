@@ -1,6 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:stone",
+  "ingredient": "dimensional_additions:smooth_blackstone",
   "result": {
     "count": 1,
     "id": "dimensional_additions:smooth_blackstone_wall"

@@ -19,6 +19,9 @@ import java.util.function.Function;
 import static net.minecraft.item.Items.BUCKET;
 
 public class ModItems {
+    public static final Identifier PURGENTA = Identifier.of(DimensionalAdditions.MOD_ID, "purgenta");
+    public static final Identifier ENDURTICA = Identifier.of(DimensionalAdditions.MOD_ID, "endurtica");
+
     public static Item register(String name, Function<Item.Settings, Item> itemFactory, Item.Settings settings) {
         RegistryKey<Item> itemKey = RegistryKey.of(RegistryKeys.ITEM, Identifier.of(DimensionalAdditions.MOD_ID, name));
         Item item = itemFactory.apply(settings.registryKey(itemKey));
@@ -26,6 +29,34 @@ public class ModItems {
         return item;
     }
 
+    //Wood Related (no boats to match the Nether Wood, although maybe in the future have End Wood Boats that can float in Nitrogen? Too complicated for me rn tho)
+    public static final SignItem PURGENTA_SIGN = new SignItem(
+            ModBlocks.PURGENTA_SIGN,
+            ModBlocks.PURGENTA_WALL_SIGN,
+            new Item.Settings().maxCount(16)
+                    .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(DimensionalAdditions.MOD_ID, "purgenta_sign")))
+                    .useBlockPrefixedTranslationKey());
+    public static final SignItem ENDURTICA_SIGN = new SignItem(
+            ModBlocks.ENDURTICA_SIGN,
+            ModBlocks.ENDURTICA_WALL_SIGN,
+            new Item.Settings().maxCount(16)
+                    .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(DimensionalAdditions.MOD_ID, "endurtica_sign")))
+                    .useBlockPrefixedTranslationKey());
+
+    public static final HangingSignItem PURGENTA_HANGING_SIGN = new HangingSignItem(
+            ModBlocks.PURGENTA_HANGING_SIGN,
+            ModBlocks.PURGENTA_WALL_HANGING_SIGN,
+            new Item.Settings().maxCount(16)
+                    .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(DimensionalAdditions.MOD_ID, "purgenta_hanging_sign")))
+                    .useBlockPrefixedTranslationKey());
+    public static final HangingSignItem ENDURTICA_HANGING_SIGN = new HangingSignItem(
+            ModBlocks.ENDURTICA_HANGING_SIGN,
+            ModBlocks.ENDURTICA_WALL_HANGING_SIGN,
+            new Item.Settings().maxCount(16)
+                    .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(DimensionalAdditions.MOD_ID, "endurtica_hanging_sign")))
+                    .useBlockPrefixedTranslationKey());
+
+    //Simple Items
     public static Item WARPED_WART = register("warped_wart", createBlockItemWithUniqueName(ModBlocks.WARPED_WART_CROP), new Item.Settings());
     public static Item GRIM_SCONCE = register("grim_sconce_item", (properties) -> new VerticallyAttachableBlockItem(ModBlocks.GRIM_SCONCE, ModBlocks.WALL_GRIM_SCONCE, Direction.DOWN,
             properties), new Item.Settings());
@@ -45,6 +76,27 @@ public class ModItems {
     public static void registerItems() {
         DimensionalAdditions.LOGGER.info("Registering items for " + DimensionalAdditions.MOD_ID);
 
+        Registry.register(
+                Registries.ITEM,
+                Identifier.of(DimensionalAdditions.MOD_ID, "purgenta_sign"),
+                PURGENTA_SIGN
+        );
+        Registry.register(
+                Registries.ITEM,
+                Identifier.of(DimensionalAdditions.MOD_ID, "endurtica_sign"),
+                ENDURTICA_SIGN
+        );
+        Registry.register(
+                Registries.ITEM,
+                Identifier.of(DimensionalAdditions.MOD_ID, "purgenta_hanging_sign"),
+                PURGENTA_HANGING_SIGN
+        );
+        Registry.register(
+                Registries.ITEM,
+                Identifier.of(DimensionalAdditions.MOD_ID, "endurtica_hanging_sign"),
+                ENDURTICA_HANGING_SIGN
+        );
+
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FOOD_AND_DRINK).register(entries -> {
             entries.addAfter(Items.GLOW_BERRIES, ModItems.DRIFT_BERRY);
         });
@@ -56,6 +108,8 @@ public class ModItems {
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(entries -> {
             entries.addAfter(Items.REDSTONE_TORCH, ModItems.GRIM_SCONCE);
+            entries.addAfter(Items.WARPED_HANGING_SIGN, ModItems.PURGENTA_SIGN, ModItems.PURGENTA_HANGING_SIGN);
+            entries.addAfter(ModItems.PURGENTA_HANGING_SIGN, ModItems.ENDURTICA_SIGN, ModItems.ENDURTICA_HANGING_SIGN);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {

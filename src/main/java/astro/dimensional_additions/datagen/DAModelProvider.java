@@ -87,6 +87,7 @@ public class DAModelProvider extends FabricModelProvider {
         endurticaPlankPool.button(ModBlocks.ENDURTICA_BUTTON);
         blockStateModelGenerator.registerDoor(ModBlocks.ENDURTICA_DOOR);
         blockStateModelGenerator.registerOrientableTrapdoor(ModBlocks.ENDURTICA_TRAPDOOR);
+        blockStateModelGenerator.registerShelf(ModBlocks.ENDURTICA_SHELF, ModBlocks.STRIPPED_ENDURTICA_LOG);
 
         //Purgenta Woodset
         blockStateModelGenerator.createLogTexturePool(ModBlocks.PURGENTA_LOG).log(ModBlocks.PURGENTA_LOG).wood(ModBlocks.PURGENTA_WOOD);
@@ -103,6 +104,7 @@ public class DAModelProvider extends FabricModelProvider {
         purgentaPlankPool.button(ModBlocks.PURGENTA_BUTTON);
         blockStateModelGenerator.registerDoor(ModBlocks.PURGENTA_DOOR);
         blockStateModelGenerator.registerOrientableTrapdoor(ModBlocks.PURGENTA_TRAPDOOR);
+        blockStateModelGenerator.registerShelf(ModBlocks.PURGENTA_SHELF, ModBlocks.STRIPPED_PURGENTA_LOG);
 
         //End Regolith
         BlockStateModelGenerator.BlockTexturePool smoothEndStonePool = blockStateModelGenerator.registerCubeAllModelTexturePool(ModBlocks.SMOOTH_END_STONE);
@@ -195,6 +197,11 @@ public class DAModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerator itemModelGenerator) {
+        itemModelGenerator.register(ModItems.PURGENTA_SIGN, Models.GENERATED);
+        itemModelGenerator.register(ModItems.ENDURTICA_SIGN, Models.GENERATED);
+        itemModelGenerator.register(ModItems.PURGENTA_HANGING_SIGN, Models.GENERATED);
+        itemModelGenerator.register(ModItems.ENDURTICA_HANGING_SIGN, Models.GENERATED);
+
         itemModelGenerator.register(ModItems.WARPED_WART, Models.GENERATED);
         itemModelGenerator.register(ModItems.NITROGEN_BUCKET, Models.GENERATED);
         itemModelGenerator.register(ModItems.ONYX, Models.GENERATED);

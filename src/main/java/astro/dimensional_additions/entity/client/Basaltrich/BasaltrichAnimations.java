@@ -12,44 +12,24 @@ import net.minecraft.client.render.entity.animation.Transformation;
  */
 public class BasaltrichAnimations {
 	public static final AnimationDefinition JUMP = AnimationDefinition.Builder.create(0.75F)
-		.addBoneAnimation("left_wing", new Transformation(Transformation.Targets.ROTATE, 
-			new Keyframe(0.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
-			new Keyframe(0.1667F, AnimationHelper.createRotationalVector(0.0F, 0.0F, -145.0F), Transformation.Interpolations.CUBIC)
-		))
-		.addBoneAnimation("right_wing", new Transformation(Transformation.Targets.ROTATE, 
-			new Keyframe(0.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
-			new Keyframe(0.1667F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 147.5F), Transformation.Interpolations.CUBIC)
-		))
 		.addBoneAnimation("left_leg", new Transformation(Transformation.Targets.ROTATE, 
 			new Keyframe(0.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
-			new Keyframe(0.1667F, AnimationHelper.createRotationalVector(27.5F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
-			new Keyframe(0.5F, AnimationHelper.createRotationalVector(27.5F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
-			new Keyframe(0.75F, AnimationHelper.createRotationalVector(-47.5F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
+			new Keyframe(0.1667F, AnimationHelper.createRotationalVector(27.5F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
 		))
 		.addBoneAnimation("right_leg", new Transformation(Transformation.Targets.ROTATE, 
 			new Keyframe(0.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
-			new Keyframe(0.1667F, AnimationHelper.createRotationalVector(27.5F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
-			new Keyframe(0.5F, AnimationHelper.createRotationalVector(27.5F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
-			new Keyframe(0.75F, AnimationHelper.createRotationalVector(-47.5F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
+			new Keyframe(0.1667F, AnimationHelper.createRotationalVector(27.5F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
 		))
 		.build();
 
-	public static final AnimationDefinition FALL = AnimationDefinition.Builder.create(0.3333F).looping()
-		.addBoneAnimation("left_wing", new Transformation(Transformation.Targets.ROTATE, 
-			new Keyframe(0.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, -145.0F), Transformation.Interpolations.CUBIC),
-			new Keyframe(0.1667F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
-			new Keyframe(0.3333F, AnimationHelper.createRotationalVector(0.0F, 0.0F, -145.0F), Transformation.Interpolations.CUBIC)
+	public static final AnimationDefinition FALL = AnimationDefinition.Builder.create(0.3333F)
+		.addBoneAnimation("left_leg", new Transformation(Transformation.Targets.ROTATE,
+			new Keyframe(0.0F, AnimationHelper.createRotationalVector(27.5F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
+			new Keyframe(0.25F, AnimationHelper.createRotationalVector(-47.5F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
 		))
-		.addBoneAnimation("right_wing", new Transformation(Transformation.Targets.ROTATE, 
-			new Keyframe(0.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 147.5F), Transformation.Interpolations.CUBIC),
-			new Keyframe(0.1667F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
-			new Keyframe(0.3333F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 147.5F), Transformation.Interpolations.CUBIC)
-		))
-		.addBoneAnimation("left_leg", new Transformation(Transformation.Targets.ROTATE, 
-			new Keyframe(0.0F, AnimationHelper.createRotationalVector(-47.5F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
-		))
-		.addBoneAnimation("right_leg", new Transformation(Transformation.Targets.ROTATE, 
-			new Keyframe(0.0F, AnimationHelper.createRotationalVector(-47.5F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
+		.addBoneAnimation("right_leg", new Transformation(Transformation.Targets.ROTATE,
+			new Keyframe(0.0F, AnimationHelper.createRotationalVector(27.5F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
+			new Keyframe(0.25F, AnimationHelper.createRotationalVector(-47.5F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
 		))
 		.build();
 

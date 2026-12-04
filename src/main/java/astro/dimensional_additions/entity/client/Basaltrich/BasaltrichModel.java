@@ -117,6 +117,10 @@ public class BasaltrichModel extends EntityModel<BasaltrichRenderState> {
 			this.left_leg.yaw = 0.0F;
 		}
 
+		float f = (MathHelper.sin(basaltrichRenderState.flapProgress) + 1.0F) * basaltrichRenderState.maxWingDeviation;
+		this.right_wing.roll = f;
+		this.left_wing.roll = -f;
+
 		this.bottom_right_feathers.roll = this.bottom_right_feathers.roll + 0.075F * MathHelper.sin(basaltrichRenderState.age * 1.0F * 0.190F);
 		this.bottom_left_feathers.roll = this.bottom_left_feathers.roll + 0.075F * MathHelper.sin(basaltrichRenderState.age * 1.0F * 0.210F);
 		this.top_left_feathers.roll = this.top_left_feathers.roll + 0.1F * MathHelper.sin(basaltrichRenderState.age * 1.0F * 0.290F);

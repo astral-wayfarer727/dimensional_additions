@@ -72,6 +72,9 @@
   "block.dimensional_additions.endurtica_trapdoor": "Endurtica Trapdoor",
   "block.dimensional_additions.endurtica_pressure_plate": "Endurtica Pressure Plate",
   "block.dimensional_additions.endurtica_button": "Endurtica Button",
+  "block.dimensional_additions.endurtica_sign": "Endurtica Sign",
+  "block.dimensional_additions.endurtica_hanging_sign": "Endurtica Hanging Sign",
+  "block.dimensional_additions.endurtica_shelf": "Endurtica Shelf",
 
   "block.dimensional_additions.purgenta_log": "Purgenta Log",
   "block.dimensional_additions.purgenta_wood": "Purgenta Wood",
@@ -88,6 +91,9 @@
   "block.dimensional_additions.purgenta_trapdoor": "Purgenta Trapdoor",
   "block.dimensional_additions.purgenta_pressure_plate": "Purgenta Pressure Plate",
   "block.dimensional_additions.purgenta_button": "Purgenta Button",
+  "block.dimensional_additions.purgenta_sign": "Purgenta Sign",
+  "block.dimensional_additions.purgenta_hanging_sign": "Purgenta Hanging Sign",
+  "block.dimensional_additions.purgenta_shelf": "Purgenta Shelf",
 
   "block.dimensional_additions.smooth_end_stone": "End Stone",
   "block.dimensional_additions.smooth_end_stone_stairs": "End Stone Stairs",
