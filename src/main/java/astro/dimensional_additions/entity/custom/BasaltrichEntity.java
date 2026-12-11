@@ -22,6 +22,8 @@ import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.mob.PiglinBruteEntity;
+import net.minecraft.entity.mob.WitherSkeletonEntity;
 import net.minecraft.entity.passive.*;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.fluid.FluidState;
@@ -103,14 +105,14 @@ public class BasaltrichEntity extends AbstractHorseEntity {
         this.lastMaxWingDeviation = this.maxWingDeviation;
         this.maxWingDeviation = this.maxWingDeviation + (this.isOnGround() ? -1.0F : 4.0F) * 0.3F;
         this.maxWingDeviation = MathHelper.clamp(this.maxWingDeviation, 0.0F, 1.0F);
-        if (!this.isOnGround() && this.flapSpeed < 1.5F) {
-            this.flapSpeed = 1.5F;
+        if (!this.isOnGround() && this.flapSpeed < 1.35F) {
+            this.flapSpeed = 1.35F;
         }
 
         this.flapSpeed *= 0.9F;
         Vec3d vec3d = this.getVelocity();
         if (!this.isOnGround() && vec3d.y < 0.0) {
-            this.setVelocity(vec3d.multiply(1.0, 0.6, 1.0));
+            this.setVelocity(vec3d.multiply(1.0, 0.65, 1.0));
         }
 
         this.flapProgress = this.flapProgress + this.flapSpeed * 2.0F;
@@ -262,6 +264,8 @@ public class BasaltrichEntity extends AbstractHorseEntity {
         this.goalSelector.add(2, new AnimalMateGoal(this, 1.15));
         this.temptGoal = new TemptGoal(this, 1.4, stack -> stack.isIn(DATags.Items.BASALTRICH_FOOD), false);
         this.goalSelector.add(3, this.temptGoal);
+        this.goalSelector.add(3, new FleeEntityGoal(this, WitherSkeletonEntity.class, 12.0F, 1.65, 2.0));
+        this.goalSelector.add(3, new FleeEntityGoal(this, PiglinBruteEntity.class, 12.0F, 1.65, 2.0));
         this.goalSelector.add(4, new FollowParentGoal(this, 1.15));
         this.goalSelector.add(5, new GoBackToLavaGoal(this, 1.0));
         this.goalSelector.add(7, new WanderAroundGoal(this, 1.0, 60));
@@ -275,7 +279,7 @@ public class BasaltrichEntity extends AbstractHorseEntity {
                 .add(EntityAttributes.MAX_HEALTH, 20.0)
                 .add(EntityAttributes.TEMPT_RANGE, 16.0)
                 .add(EntityAttributes.STEP_HEIGHT, 1.6)
-                .add(EntityAttributes.MOVEMENT_SPEED, 0.175F)
+                .add(EntityAttributes.MOVEMENT_SPEED, 0.17F)
                 .add(EntityAttributes.JUMP_STRENGTH, 1.0F)
                 .add(EntityAttributes.FALL_DAMAGE_MULTIPLIER, 0.0F);
     }
@@ -533,7 +537,7 @@ public class BasaltrichEntity extends AbstractHorseEntity {
             if (shapeContext.isAbove(FluidBlock.COLLISION_SHAPE, this.getBlockPos(), true) && !this.getEntityWorld().getFluidState(this.getBlockPos().up()).isIn(FluidTags.LAVA)) {
                 this.setOnGround(true);
             } else {
-                this.setVelocity(this.getVelocity().multiply(0.5F).add(0.0F, 0.05, 0.0F));
+                this.setVelocity(this.getVelocity().multiply(0.5F).add(0.0F, 0.075, 0.0F));
             }
         }
     }

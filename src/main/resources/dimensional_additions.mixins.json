@@ -7,7 +7,8 @@
 		"FoliagePlacerTypeInvoker",
 		"TrunkPlacerTypeInvoker",
 		"FungusBlockMixin",
-		"AbstractFireBlockMixin"
+		"AbstractFireBlockMixin",
+		"WitherSkeletonMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

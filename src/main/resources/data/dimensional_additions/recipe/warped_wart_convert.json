@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#W#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:nether_wart",
+    "W": "minecraft:warped_roots"
+  },
+  "result": {
+    "id": "dimensional_additions:warped_wart",
+    "count": 8
+  }
+}

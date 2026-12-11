@@ -2,7 +2,7 @@
   "fallback": "dimensional_additions:new_fortresses/corridors_fallback",
   "elements": [
     {
-      "weight": 4,
+      "weight": 3,
       "element": {
         "location": "dimensional_additions:new_fortresses/corridor_a",
         "processors": "dimensional_additions:nether_brick_crack_10_percent",
@@ -11,7 +11,7 @@
       }
     },
     {
-      "weight": 4,
+      "weight": 3,
       "element": {
         "location": "dimensional_additions:new_fortresses/corridor_b",
         "processors": "dimensional_additions:nether_brick_crack_10_percent",
@@ -20,7 +20,7 @@
       }
     },
     {
-      "weight": 4,
+      "weight": 3,
       "element": {
         "location": "dimensional_additions:new_fortresses/corridor_c",
         "processors": "dimensional_additions:nether_brick_crack_10_percent",
@@ -92,7 +92,7 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 4,
       "element": {
         "location": "dimensional_additions:new_fortresses/corridor_t_a",
         "processors": "dimensional_additions:nether_brick_crack_10_percent",
@@ -101,7 +101,7 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 4,
       "element": {
         "location": "dimensional_additions:new_fortresses/corridor_t_b",
         "processors": "dimensional_additions:nether_brick_crack_10_percent",
@@ -110,7 +110,7 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 4,
       "element": {
         "location": "dimensional_additions:new_fortresses/corridor_t_c",
         "processors": "dimensional_additions:nether_brick_crack_10_percent",
@@ -119,7 +119,7 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 4,
       "element": {
         "location": "dimensional_additions:new_fortresses/corridor_t_d",
         "processors": "dimensional_additions:nether_brick_crack_10_percent",
@@ -128,7 +128,7 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 4,
       "element": {
         "location": "dimensional_additions:new_fortresses/corridor_t_e",
         "processors": "dimensional_additions:nether_brick_crack_10_percent",
@@ -137,7 +137,7 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 4,
       "element": {
         "location": "dimensional_additions:new_fortresses/corridor_t_f",
         "processors": "dimensional_additions:nether_brick_crack_10_percent",
@@ -146,7 +146,7 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 4,
       "element": {
         "location": "dimensional_additions:new_fortresses/corridor_t_g",
         "processors": "dimensional_additions:nether_brick_crack_10_percent",
@@ -155,7 +155,7 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 4,
       "element": {
         "location": "dimensional_additions:new_fortresses/plus_corridor_a",
         "processors": "dimensional_additions:nether_brick_crack_10_percent",
@@ -164,7 +164,7 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 4,
       "element": {
         "location": "dimensional_additions:new_fortresses/plus_corridor_b",
         "processors": "dimensional_additions:nether_brick_crack_10_percent",
@@ -173,7 +173,7 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 4,
       "element": {
         "location": "dimensional_additions:new_fortresses/plus_corridor_c",
         "processors": "dimensional_additions:nether_brick_crack_10_percent",
@@ -182,9 +182,27 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 4,
       "element": {
         "location": "dimensional_additions:new_fortresses/plus_corridor_d",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/plus_corridor_e",
+        "processors": "dimensional_additions:nether_brick_crack_10_percent",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "location": "dimensional_additions:new_fortresses/plus_corridor_f",
         "processors": "dimensional_additions:nether_brick_crack_10_percent",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
